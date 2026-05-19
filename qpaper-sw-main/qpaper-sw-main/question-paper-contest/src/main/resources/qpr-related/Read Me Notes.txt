@@ -1,0 +1,50 @@
+How new role was created?
+
+curl --location 'localhost:8072/pf-mdms-service/role/_create' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "requestInfo": {
+    "userInfo": {
+      "userDetails": {
+        "uuid": "d4755057-561b-4eea-af2b-e18c9818e138",
+        "firstName": "PRINCIPAL",
+        "lastName": "TEST",
+        "username": "TEST_UNIVERSITY_COLLEGE_PRINCIPAL",
+        "phoneNo": "3683601601",
+        "emailId": "test_cplx_hr_subordinate@example.com"
+      },
+      "selectedTenantId": "COLLEGE",
+      "selectedRoleIds": ["UNIVERSITY.COLLEGE.PRINCIPAL"]
+    }
+  },
+  "roleDto": {
+    "name": "VIEWER",
+    "description": "Viewer role under BOARD tenant",
+    "type": "USER",
+    "parentRoleId": "BOARD"
+  }
+}'
+
+How Super Admin and Web Cell Viewer was created?
+
+curl --location 'http://localhost:8079/pf-user-service/employee/_bulkCreateV1' \
+--form 'requestInfo="{
+    \"authToken\": \"6a201777-65a3-43df-8f32-6b514b22c7ef\",
+    \"userInfo\": {
+        \"userDetails\": {
+            \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",
+            \"firstName\": \"PRINCIPAL\",
+            \"lastName\": \"TEST\",
+            \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",
+            \"phoneNo\": \"3683601601\",
+            \"emailId\": \"test_cplx_hr_subordinate@example.com\"
+        },
+        \"selectedTenantId\": \"UPSC\",
+        \"selectedRoleIds\": [
+            \"BOARD.SUPER_ADMIN\"
+        ]
+    }
+}";type=application/json' \
+--form 'file=@"/E:/Testing/qpaper-sw/question-paper-contest/src/main/resources/qpr-related/viewer.xlsx"' \
+--form 'actionType="UPDATE"' \
+--form 'delete_test_users="false"'

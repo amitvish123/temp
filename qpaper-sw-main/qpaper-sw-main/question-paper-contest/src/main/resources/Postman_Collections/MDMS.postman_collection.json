@@ -1,0 +1,1230 @@
+{
+  "info": {
+    "_postman_id": "4fe10a1f-2223-406d-af7b-233997b56252",
+    "name": "MDMS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48671535",
+    "_collection_link": "https://go.postman.co/collection/48671535-4fe10a1f-2223-406d-af7b-233997b56252?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "ROLE",
+      "item": [
+        {
+          "name": "Create Bulk Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "requestInfo",
+                  "value": "{\n    \"userInfo\": {\n        \"userDetails\": {\n            \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\n            \"firstName\": \"PRINCIPAL\",\n            \"lastName\": \"TEST\",\n            \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\n            \"phoneNo\": \"3683601601\",\n            \"emailId\": \"test_cplx_hr_subordinate@example.com\"\n        },\n        \"selectedTenantId\": \"COLLEGE\",\n        \"selectedRoleIds\": [\n            \"UNIVERSITY.COLLEGE.PRINCIPAL\"\n        ]\n    }\n}",
+                  "contentType": "application/json",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "/D:/BEL-IFMIS/pf-mdms-service/src/main/resources/full_mdms_start_template.xlsx"
+                },
+                {
+                  "key": "actionType",
+                  "value": "DELETE_AND_UPDATE",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/role/_bulkCreateRoles",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "role",
+                "_bulkCreateRoles"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"requestInfo\": {\n        \"userInfo\": {\n            \"userDetails\": {\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\n                \"firstName\": \"PRINCIPAL\",\n                \"lastName\": \"TEST\",\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\n                \"phoneNo\": \"3683601601\",\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\n            },\n            \"selectedTenantId\": \"COLLEGE\",\n            \"selectedRoleIds\": [\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\n            ]\n        }\n    },\n    \"roleDto\": {\n        \"name\": \"HEADMASTER\",\n        \"description\": \"desc\",\n        \"type\": \"USER\",\n        \"parentRoleId\": \"COLLEGE\"\n    }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/role/_create",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "role",
+                "_create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"roleDto\": {\r\n        \"id\": \"HEADMASTER\",\r\n        \"name\": \"HEADMASTER\",\r\n        \"description\": \"desc\",\r\n        \"type\": \"USER\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/role/_update",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "role",
+                "_update"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"roleDto\": {\r\n        \"id\": \"HEADMASTER\",\r\n        \"name\": \"HEADMASTER\",\r\n        \"description\": \"desc\",\r\n        \"type\": \"USER\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/role/_delete",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "role",
+                "_delete"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"roleId\": \"PF_ORG.PF_USER\"\r\n    // \"name\":\"HEADMASTER\",\r\n    // \"orgId\": \"PF_ORG\",\r\n    // \"type\":\"USER\",\r\n    // \"emailId\": \"emailid@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/role/_search",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "role",
+                "_search"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TENANT",
+      "item": [
+        {
+          "name": "Create Bulk Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "requestInfo",
+                  "value": "{\n    \"userInfo\": {\n        \"userDetails\": {\n            \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\n            \"firstName\": \"PRINCIPAL\",\n            \"lastName\": \"TEST\",\n            \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\n            \"phoneNo\": \"3683601601\",\n            \"emailId\": \"test_cplx_hr_subordinate@example.com\"\n        },\n        \"selectedTenantId\": \"COLLEGE\",\n        \"selectedRoleIds\": [\n            \"UNIVERSITY.COLLEGE.PRINCIPAL\"\n        ]\n    }\n}",
+                  "contentType": "application/json",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "/D:/CENSUS/pf-mdms-service/src/main/resources/tenant_creation_template.xlsx"
+                },
+                {
+                  "key": "actionType",
+                  "value": "DELETE_AND_UPDATE",
+                  "type": "text"
+                },
+                {
+                  "key": "delete_test_instances",
+                  "value": "false",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/tenant/_bulkCreateTenant",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "tenant",
+                "_bulkCreateTenant"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Bulk Request V1",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"authToken\": \"007032fd-0b51-4dd9-872b-450178250220\",\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"tenantDto\": [\r\n        {\r\n            \"name\": \"DUMMY_STATE\",\r\n            \"description\": \"Dummy State Description\",\r\n            \"roleId\": \"STATE\"\r\n        },\r\n        {\r\n            \"name\": \"DUMMY_DIST\",\r\n            \"description\": \"Dummy District Description\",\r\n            \"roleId\": \"STATE.DISTRICT\",\r\n            \"parentTenant\": \"DUMMY_STATE\"\r\n        },\r\n        {\r\n            \"name\": \"DUMMY_TALUK\",\r\n            \"description\": \"Dummy Taluk Description\",\r\n            \"roleId\": \"STATE.DISTRICT.SUB_DISTRICT\",\r\n            \"parentTenant\": \"DUMMY_DIST\",\r\n            \"code\": \"DUMMY_TALUK\"\r\n        },\r\n        {\r\n            \"name\": \"DUMMY_TOWN\",\r\n            \"description\": \"Dummy Town Description\",\r\n            \"roleId\": \"STATE.DISTRICT.SUB_DISTRICT.TOWN\",\r\n            \"parentTenant\": \"DUMMY_TALUK\",\r\n            \"code\": \"DUMMY_TOWN\"\r\n        },\r\n        {\r\n            \"name\": \"DUMMY_BLOCK\",\r\n            \"description\": \"Dummy Development Block Description\",\r\n            \"roleId\": \"STATE.DISTRICT.SUB_DISTRICT.DEV_BLOCK\",\r\n            \"parentTenant\": \"DUMMY_TALUK\",\r\n            \"code\": \"DUMMY_BLOCK\"\r\n        },\r\n        {\r\n            \"name\": \"DUMMY_GP\",\r\n            \"description\": \"Dummy Panchayat Description\",\r\n            \"roleId\": \"STATE.DISTRICT.SUB_DISTRICT.DEV_BLOCK.GRAM_PANCHAYAT\",\r\n            \"parentTenant\": \"DUMMY_BLOCK\",\r\n            \"code\": \"DUMMY_GP\"\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/tenant/_bulkCreateTenantV1?actionType=DELETE_AND_UPDATE&delete_test_instances=false",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "tenant",
+                "_bulkCreateTenantV1"
+              ],
+              "query": [
+                {
+                  "key": "actionType",
+                  "value": "DELETE_AND_UPDATE"
+                },
+                {
+                  "key": "delete_test_instances",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"requestInfo\": {\n        \"userInfo\": {\n            \"userDetails\": {\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\n                \"firstName\": \"PRINCIPAL\",\n                \"lastName\": \"TEST\",\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\n                \"phoneNo\": \"3683601601\",\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\n            },\n            \"selectedTenantId\": \"COLLEGE\",\n            \"selectedRoleIds\": [\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\n            ]\n        }\n    },\n    \"orgDto\": {\n        \"name\": \"TEST_ORG\",\n        \"description\": \"This is an organisation\",\n        \"roleId\": \"PF_ORG\", // Role of type \"ORG\"\n        \"parentTenant\": \"ORG\" // Parent Org Instance id if exists\n    }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/tenant/_create",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "tenant",
+                "_create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"orgDto\": {\r\n        \"id\": \"TEST_ORG\",\r\n        \"name\": \"test_1\",\r\n        \"description\": \"test desc\",\r\n        \"roleId\": \"PF_ORG\" // Role of type \"ORG\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/tenant/_update",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "tenant",
+                "_update"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"orgDto\": {\r\n        \"id\": \"TEST_ORG\",\r\n        \"name\": \"test_1\",\r\n        \"description\": \"test desc\",\r\n        \"roleId\": \"PF_ORG\" // Role of type \"ORG\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/tenant/_delete",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "tenant",
+                "_delete"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userInfo\": {\r\n        \"userDetails\": {\r\n            \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n            \"firstName\": \"PRINCIPAL\",\r\n            \"lastName\": \"TEST\",\r\n            \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n            \"phoneNo\": \"3683601601\",\r\n            \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n        },\r\n        \"selectedTenantId\": \"COLLEGE\",\r\n        \"selectedRoleIds\": [\r\n            \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n        ]\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/tenant/_search",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "tenant",
+                "_search"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "PF_ORG",
+                  "disabled": true
+                },
+                {
+                  "key": "name",
+                  "value": "TEST_ORG",
+                  "disabled": true
+                },
+                {
+                  "key": "roleIds",
+                  "value": "PF_ORG.PF_USER,",
+                  "disabled": true
+                },
+                {
+                  "key": "count",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "1",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "MODULES",
+      "item": [
+        {
+          "name": "Create Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"moduleDto\": {\r\n        \"code\": \"MOD001\",\r\n        \"desc\": \"IRS - Issue Resolution System\",\r\n        \"enable\": true\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/modules/_create",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "modules",
+                "_create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"moduleDto\": {\r\n        \"id\": \"MOD005\",\r\n        \"desc\": \"Sample Module 5\",\r\n        \"enable\": true\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/modules/_update",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "modules",
+                "_update"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"moduleDto\": {\r\n        \"id\": \"MOD005\",\r\n        \"desc\": \"Sample Module 5\",\r\n        \"enable\": true\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/modules/_delete",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "modules",
+                "_delete"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userInfo\": {\r\n        \"userDetails\": {\r\n            \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n            \"firstName\": \"PRINCIPAL\",\r\n            \"lastName\": \"TEST\",\r\n            \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n            \"phoneNo\": \"3683601601\",\r\n            \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n        },\r\n        \"selectedTenantId\": \"COLLEGE\",\r\n        \"selectedRoleIds\": [\r\n            \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n        ]\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/modules/_search",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "modules",
+                "_search"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "MOD002",
+                  "disabled": true
+                },
+                {
+                  "key": "count",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "MODULESTENANTMAP",
+      "item": [
+        {
+          "name": "Create Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"moduleOrgDto\": {\r\n        \"moduleId\": \"MOD001\",\r\n        \"tenantId\": \"PF_ORG\",\r\n        \"enable\": true\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/modules/orgmap/_create",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "modules",
+                "orgmap",
+                "_create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"moduleOrgDto\": {\r\n        \"uuid\": \"41f21667-529b-4bb0-bc43-20c1ec106a1a\",\r\n        \"moduleId\": \"MOD001\",\r\n        \"tenantId\": \"PF_ORG\",\r\n        \"enable\": false\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/modules/orgmap/_update",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "modules",
+                "orgmap",
+                "_update"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"moduleOrgDto\": {\r\n        \"uuid\": \"41f21667-529b-4bb0-bc43-20c1ec106a1a\",\r\n        \"moduleId\": \"MOD001\",\r\n        \"tenatId\": \"PF_ORG\",\r\n        \"enable\": false\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/modules/orgmap/_delete",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "modules",
+                "orgmap",
+                "_delete"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userInfo\": {\r\n        \"userDetails\": {\r\n            \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n            \"firstName\": \"PRINCIPAL\",\r\n            \"lastName\": \"TEST\",\r\n            \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n            \"phoneNo\": \"3683601601\",\r\n            \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n        },\r\n        \"selectedTenantId\": \"COLLEGE\",\r\n        \"selectedRoleIds\": [\r\n            \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n        ]\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/modules/orgmap/_search",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "modules",
+                "orgmap",
+                "_search"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RESOURCE",
+      "item": [
+        {
+          "name": "Create Bulk Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "description": "Please upload the Excel file here.",
+                  "type": "file",
+                  "value": null
+                },
+                {
+                  "key": "actionType",
+                  "value": "UPDATE",
+                  "description": "'DELETE_AND_UPDATE' : For delete and update the resources.\n'UPDATE' : For update the existing resources.",
+                  "type": "text"
+                },
+                {
+                  "key": "requestInfo",
+                  "value": "{\n    \"userInfo\": {\n        \"userDetails\": {\n            \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\n            \"firstName\": \"PRINCIPAL\",\n            \"lastName\": \"TEST\",\n            \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\n            \"phoneNo\": \"3683601601\",\n            \"emailId\": \"test_cplx_hr_subordinate@example.com\"\n        },\n        \"selectedTenantId\": \"COLLEGE\",\n        \"selectedRoleIds\": [\n            \"UNIVERSITY.COLLEGE.PRINCIPAL\"\n        ]\n    }\n}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/resource/_bulkCreateResource",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "resource",
+                "_bulkCreateResource"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"resourceDto\": {\r\n        \"code\": \"RESAPI201\",\r\n        \"displayName\": \"/ev-host-mgt/host/agent/_searchMyRequest\",\r\n        \"path\": \"\",\r\n        \"type\": \"API\",\r\n        \"enabled\": true,\r\n        \"apiEndpoint\": \"/ev-host-mgt/host/agent/_searchMyRequest\"\r\n        // \"link\": \"\",\r\n        // \"icon\": \"\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/resource/_create",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "resource",
+                "_create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"resourceDto\": {\r\n        \"id\": \"RESAPI201\",\r\n        \"name\": \"Application - Rejected\",\r\n        \"displayName\": \"Application - Rejected\",\r\n        \"type\": \"API\",\r\n        \"path\": \"Student.Jobs.Search\",\r\n        \"orderNo\": \"2\",\r\n        \"enabled\": true,\r\n        \"icon\": \"3m\",\r\n        \"link\": \"recruit/jobs\",\r\n        \"apiEndpoint\": \"/students/job\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/resource/_update",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "resource",
+                "_update"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"resourceDto\": {\r\n        \"id\": \"RESAPI201\",\r\n        \"name\": \"Application - Rejected\",\r\n        \"displayName\": \"Application - Rejected\",\r\n        \"type\": \"API\",\r\n        \"path\": \"Student.Jobs.Search\",\r\n        \"orderNo\": \"2\",\r\n        \"enabled\": true,\r\n        \"icon\": \"3m\",\r\n        \"link\": \"recruit/jobs\",\r\n        \"apiEndpoint\": \"/students/job\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/resource/_delete",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "resource",
+                "_delete"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userInfo\": {\r\n        \"userDetails\": {\r\n            \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n            \"firstName\": \"PRINCIPAL\",\r\n            \"lastName\": \"TEST\",\r\n            \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n            \"phoneNo\": \"3683601601\",\r\n            \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n        },\r\n        \"selectedTenantId\": \"COLLEGE\",\r\n        \"selectedRoleIds\": [\r\n            \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n        ]\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/resource/_search",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "resource",
+                "_search"
+              ],
+              "query": [
+                {
+                  "key": "roleId",
+                  "value": "PF_ORG.PF_USER",
+                  "disabled": true
+                },
+                {
+                  "key": "roleName",
+                  "value": "STUDENT",
+                  "disabled": true
+                },
+                {
+                  "key": "userUuid",
+                  "value": "fefb46b4-5fe1-4a30-a7d8-30c39b0b9b99",
+                  "disabled": true
+                },
+                {
+                  "key": "count",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "2",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SearchV1 Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"resourceSearchDto\": {\r\n        \"type\": \"API\",\r\n        \"apiEndpoint\": \"/ev-charger-mgmt/charger/utilityCompany/_update\",\r\n        \"enabled\": true\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/resource/_searchV1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "resource",
+                "_searchV1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RESOURCE ACCESS",
+      "item": [
+        {
+          "name": "Create Bulk Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "description": "Please upload the Excel file here.",
+                  "type": "file",
+                  "value": null
+                },
+                {
+                  "key": "actionType",
+                  "value": "UPDATE",
+                  "description": "'DELETE_AND_UPDATE' : For delete and update the resource access.\n'UPDATE' : For update the existing resource access.",
+                  "type": "text"
+                },
+                {
+                  "key": "requestInfo",
+                  "value": "{\n    \"userInfo\": {\n        \"userDetails\": {\n            \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\n            \"firstName\": \"PRINCIPAL\",\n            \"lastName\": \"TEST\",\n            \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\n            \"phoneNo\": \"3683601601\",\n            \"emailId\": \"test_cplx_hr_subordinate@example.com\"\n        },\n        \"selectedTenantId\": \"COLLEGE\",\n        \"selectedRoleIds\": [\n            \"UNIVERSITY.COLLEGE.PRINCIPAL\"\n        ]\n    }\n}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/resource/access/_bulkCreateResourceAcess",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "resource",
+                "access",
+                "_bulkCreateResourceAcess"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"resourceAccessDto\": {\r\n        \"roleId\": \"PF_ORG.PF_USER\",\r\n        \"resourceId\": \"RESAPI001\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/resource/access/_create",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "resource",
+                "access",
+                "_create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"resourceAccessDto\": {\r\n        \"uuid\": \"4f4ac045-a40a-4432-a4ee-958642c0a152\",\r\n        \"roleId\": \"PF_ORG.PF_USER\",\r\n        \"resourceId\": \"RESAPI002\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/resource/access/_update",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "resource",
+                "access",
+                "_update"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"resourceAccessDto\": {\r\n        \"uuid\": \"4f4ac045-a40a-4432-a4ee-958642c0a152\",\r\n        \"roleId\": \"PF_ORG.PF_USER\",\r\n        \"resourceId\": \"RESAPI002\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/resource/access/_delete",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "resource",
+                "access",
+                "_delete"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userInfo\": {\r\n        \"userDetails\": {\r\n            \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n            \"firstName\": \"PRINCIPAL\",\r\n            \"lastName\": \"TEST\",\r\n            \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n            \"phoneNo\": \"3683601601\",\r\n            \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n        },\r\n        \"selectedTenantId\": \"COLLEGE\",\r\n        \"selectedRoleIds\": [\r\n            \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n        ]\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/resource/access/_search",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "resource",
+                "access",
+                "_search"
+              ],
+              "query": [
+                {
+                  "key": "roleId",
+                  "value": "PF_ORG.PF_USER",
+                  "disabled": true
+                },
+                {
+                  "key": "userUuid",
+                  "value": "fee15b9b-9bca-49be-b36e-27930200dfb6",
+                  "disabled": true
+                },
+                {
+                  "key": "count",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "2",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SearchV1 Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"resourceSearchDto\": {\r\n        \"uuid\": \"\",\r\n        \"roleId\": \"\",\r\n        \"resourceId\": \"\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/resource/access/_searchV1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "resource",
+                "access",
+                "_searchV1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SearchMyAccess Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/resource/access/_searchMyAccess",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "resource",
+                "access",
+                "_searchMyAccess"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SearchForGateway Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"requestInfo\": {\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/resource/access/_searchForGateway",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "resource",
+                "access",
+                "_searchForGateway"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "COMMON",
+      "item": [
+        {
+          "name": "Common Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "requestInfo",
+                  "value": "{\n    \"userInfo\": {\n        \"userDetails\": {\n            \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\n            \"firstName\": \"PRINCIPAL\",\n            \"lastName\": \"TEST\",\n            \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\n            \"phoneNo\": \"3683601601\",\n            \"emailId\": \"test_cplx_hr_subordinate@example.com\"\n        },\n        \"selectedTenantId\": \"COLLEGE\",\n        \"selectedRoleIds\": [\n            \"UNIVERSITY.COLLEGE.PRINCIPAL\"\n        ]\n    }\n}",
+                  "contentType": "application/json",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "/C:/Users/BSTC/Documents/Project/qpaper-sw/pf-mdms-service/src/main/resources/qpr-related/full_mdms_start_template.xlsx"
+                },
+                {
+                  "key": "actionType",
+                  "value": "DELETE_AND_UPDATE",
+                  "type": "text"
+                },
+                {
+                  "key": "filterSheets",
+                  "value": "tenantRole_userRole,resources_and_accessList,tenant",
+                  "type": "text",
+                  "uuid": "9c0a5732-ced0-4db9-af98-46c1f614e10b"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8072/pf-mdms-service/common/_bulkFullMdmsBootstrap",
+              "host": [
+                "localhost"
+              ],
+              "port": "8072",
+              "path": [
+                "pf-mdms-service",
+                "common",
+                "_bulkFullMdmsBootstrap"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

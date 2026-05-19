@@ -1,0 +1,35 @@
+
+The FileSync Solution consists of 
+
+DD Sender : Server that sends the data to Data Diode, through unidirectional UDP stream 
+
+* Folder path is set in the configuration folder where whatever data is copied, inturn is sent through data diode 
+* The sender process detects new folders added and sends them one by one through DD to the receiver 
+* The sender process needs to be running for new files to be detected for sending, if sender process is not running, files are not detect. 
+* Configuration includes : 
+      DirPath: Path of the folder where files will be dropped 
+      isDeployedFirstTime: If the solution is deployed for the first time, and the folder already contains files to be transmitted, we can set this to "YES", so that the files force detected and sent. It is automatically set to "NO" by the process after all the files are sent.
+* Sender process can be started through folder D:\DD_FS_TX, start the jar file with 
+java -jar .\Folder_Sync_Server.jar
+       
+Data Diode : Ensures unidirectional data flow, obstructs data flowing through the opposite direction 
+
+DD Reciever : Receives the data, creates intermediate files for data processing and recreates file from the UDP stream. 
+* Configuration includes 
+     DirPath: Path, where files are to be downloaded.
+* Reciever process can be run using command 
+java -jar .\Folder_Sync_Receiver.jar inside D:\DD_FILESYNC_RX
+
+
+On Application Side Set up,
+
+in exam.export.storage.path in the application.properties file of question-paper-contest service if running locally using IntelliJ
+or in the production:
+services:
+  qpaper-contest-service:
+    environment:
+      - EXAM_EXPORT_STORAGE_PATH=/data/exports
+the variable needs to be updated to the path where the data will sit. For example D:\DD_FS_TX
+
+
+

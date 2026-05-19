@@ -1,0 +1,75 @@
+.upload-confirm-dialog {
+    .p-dialog-header {
+        border-bottom: 1px solid #e2e8f0;
+        background: #f8fafc;
+        padding: 1rem 1.25rem;
+
+        .p-dialog-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+    }
+
+    .dialog-body-content {
+        padding: 0.5rem 0;
+
+        .confirm-message {
+            font-size: 1rem;
+            color: #334155;
+            margin-bottom: 1rem;
+            
+            strong {
+                color: #0f172a;
+            }
+        }
+
+        .confirm-notes {
+            background: #fff7ed;
+            border: 1px solid #ffedd5;
+            border-radius: 6px;
+            padding: 0.75rem 1rem;
+
+            ul {
+                margin: 0;
+                padding-left: 1.25rem;
+                color: #9a3412;
+                font-size: 0.9rem;
+
+                li {
+                    margin-bottom: 0.25rem;
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+            }
+        }
+    }
+
+    .upload-dialog-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        padding: 0.5rem;
+
+        .btn-cancel {
+            color: #64748b;
+            font-weight: 600;
+
+            &:hover {
+                color: #0f172a;
+                background: #f1f5f9;
+            }
+        }
+
+        .btn-upload-confirm {
+            background: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            font-weight: 600;
+
+            &:hover {
+                background: color-mix(in srgb, var(--primary-color), black 10%);
+            }
+        }
+    }
+}

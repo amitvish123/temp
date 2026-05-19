@@ -1,0 +1,131 @@
+{
+	"info": {
+		"_postman_id": "22c2199d-95f5-4721-92f8-b34236e53fbc",
+		"name": "FILESTORE",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48671535",
+		"_collection_link": "https://vipinsg-bel-6307821.postman.co/workspace/UPCS~4f7ff7c1-7ab3-4e9c-99c9-72c2f3c09a97/collection/48671535-22c2199d-95f5-4721-92f8-b34236e53fbc?action=share&source=collection_link&creator=48671535"
+	},
+	"item": [
+		{
+			"name": "Create Request",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer 8a886b63-c9ad-411a-adbc-e114a53807ce"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/C:/Users/BSTC/Pictures/Screenshots/Screenshot 2025-09-24 102353.png"
+						},
+						{
+							"key": "uploadFileDtoStr",
+							"value": "{\n    \"requestInfo\": {\n        \"authToken\": \"8a886b63-c9ad-411a-adbc-e114a53807ce\"\n    },\n    \"fileStoreDetailsDto\": {\n        \"accessType\": \"RESTRICTED\"\n    }\n}1+-*",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "localhost:8077/pf-filestore-service/filestore/_create",
+					"host": [
+						"localhost"
+					],
+					"port": "8077",
+					"path": [
+						"pf-filestore-service",
+						"filestore",
+						"_create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Request",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer 8d0d807a-e472-4548-9802-eb3c99edd175"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/C:/Users/BSTC/Downloads/Capture.PNG"
+						},
+						{
+							"key": "uploadFileDtoStr",
+							"value": "{\n    \"requestInfo\": {\n        \"authToken\": \"e7bbe07a-367f-4d96-a969-db945fee69b9\",\n        \"userInfo\": {\n            \"userDetails\": {\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\n                \"firstName\": \"PRINCIPAL\",\n                \"lastName\": \"TEST\",\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\n                \"phoneNo\": \"3683601601\",\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\n            },\n            \"selectedTenantId\": \"COLLEGE\",\n            \"selectedRoleIds\": [\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\n            ]\n        },\n        \"fileStoreDetailsDto\": {\n            \"moduleId\": \"MOD001\",\n            \"accessType\": \"RESTRICTED\",\n            \"reason\": \"Reason for access\",\n            \"applicationNo\": \"APP-123456\",\n            \"accessToTenantRoles\": [\n                \"UNIVERSITY\"\n            ],\n            \"accessToUserInstances\": [\n                \"1e5f40b6-6acd-469e-b1a1-2710b789f2d5\"\n            ],\n            \"accessToTenantUserRoles\": [\n                {\n                    \"tenantId\": \"UNIVERSITY\",\n                    \"roleId\": \"UNIVERSITY.COLLEGE.PRINCIPAL\"\n                }\n            ]\n        }\n    }\n}",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "localhost:8076/pf-filestore-service/filestore/_update",
+					"host": [
+						"localhost"
+					],
+					"port": "8076",
+					"path": [
+						"pf-filestore-service",
+						"filestore",
+						"_update"
+					]
+				},
+				"description": "Generated from cURL: curl --location 'localhost:8076/pf-filestore-service/filestore/_update' \\\r\n--header 'Authorization: Bearer 8d0d807a-e472-4548-9802-eb3c99edd175' \\\r\n--form 'file=@\"/C:/Users/BSTC/Downloads/Capture.PNG\"' \\\r\n--form 'uploadFileDtoStr=\"{\r\n    \\\"requestInfo\\\": {\r\n        \\\"authToken\\\": \\\"8d0d807a-e472-4548-9802-eb3c99edd175\\\",\r\n        \\\"userInfo\\\": {\r\n            \\\"userDetails\\\": {\r\n                \\\"uuid\\\": \\\"76fffaf4-8706-4fbb-8075-9e44d4671dde\\\"\r\n            },\r\n            \\\"selectedOrgId\\\": \\\"COLLEGE\\\",\r\n            \\\"selectedRoleIds\\\": [\r\n                \\\"UNIVERSITY.COLLEGE.PRINCIPAL\\\"\r\n            ]\r\n        }\r\n    },\r\n    \\\"fileStoreDetailsDto\\\": {\r\n        \\\"moduleId\\\": \\\"MOD001\\\",\r\n        \\\"accessType\\\": \\\"RESTRICTED\\\",\r\n        \\\"reason\\\": \\\"Reason for access\\\",\r\n        \\\"applicationNo\\\": \\\"APP-123456\\\",\r\n        \\\"accessToOrgs\\\": [\r\n            \\\"UNIVERSITY\\\"\r\n        ],\r\n        \\\"accessToUserInstances\\\": [\r\n            \\\"76fffaf4-8706-4fbb-8075-9e44d4671dde\\\"\r\n        ],\r\n        \\\"accessToOrgInstUserRoles\\\": [\r\n            {\r\n                \\\"orgInstanceId\\\": \\\"UNIVERSITY\\\",\r\n                \\\"roleId\\\": \\\"UNIVERSITY.COLLEGE.PRINCIPAL\\\"\r\n            }\r\n        ]\r\n    }\r\n}\"'"
+			},
+			"response": []
+		},
+		{
+			"name": "Download Request",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJURVNUX1NUQVRFX0FETUlOIiwiaWF0IjoxNzM4Mjk4MzY4LCJleHAiOjE3MzgzNTgzNjh9.ZsxETq5Z3cma4RZo4PNGsOLq2RVhyeBo3WCR219KSkOYYy1izWkFphtE1kwHXziBzt2E6oT48N8JLI60j_Ih_A"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"requestInfo\": {\r\n        \"authToken\": \"99a996b1-53b7-4d3c-8809-941cfa564fd4\",\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"86449b18-50df-4156-9a85-f4904044b7d1\",\r\n                \"firstName\": \"Candidate1\",\r\n                \"username\": \"7878787878\"\r\n            },\r\n            \"selectedTenantId\": \"PF_ORG\",\r\n            \"selectedRoleIds\": [\r\n                \"PF_ORG.PF_USER\"\r\n            ]\r\n        }\r\n    },\r\n    \"fileStoreId\": \"0a9408fe-d979-41b8-b570-17903433d3ea\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8076/pf-filestore-service/filestore/_download",
+					"host": [
+						"localhost"
+					],
+					"port": "8076",
+					"path": [
+						"pf-filestore-service",
+						"filestore",
+						"_download"
+					]
+				},
+				"description": "Generated from cURL: curl --location --request GET 'localhost:8076/pf-filestore-service/filestore/_download' \\\r\n--header 'Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJURVNUX1NUQVRFX0FETUlOIiwiaWF0IjoxNzM4Mjk4MzY4LCJleHAiOjE3MzgzNTgzNjh9.ZsxETq5Z3cma4RZo4PNGsOLq2RVhyeBo3WCR219KSkOYYy1izWkFphtE1kwHXziBzt2E6oT48N8JLI60j_Ih_A' \\\r\n--header 'Content-Type: application/json' \\\r\n--data '{\r\n    \"requestInfo\": {\r\n        \"authToken\": \"007032fd-0b51-4dd9-872b-450178250220\",\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n   \"phoneNo\": \"3683601601\",\r\n   \"emailId\": \"test_cplx_hr_subordinate@example.com\",\r\n            },\r\n            \"selectedOrgId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"fileStoreId\": \"914446e5-c428-443b-8f8d-cc16ef8c06b3\"\r\n}'\r\n"
+			},
+			"response": []
+		}
+	]
+}

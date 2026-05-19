@@ -1,0 +1,301 @@
+.contest-review-workspace {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    transition: width 0.1s ease-out;
+
+    // --- 1. Collapsible Question Section ---
+    .question-collapsible-section {
+        background: #fff;
+        border-bottom: 1px solid var(--surface-border);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        z-index: 2;
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            background: #fff;
+            transition: background 0.2s;
+
+            &:hover {
+                background: #f8fafc;
+            }
+
+            .header-info {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.95rem;
+
+                .label {
+                    color: #64748b;
+                    font-weight: 500;
+                }
+
+                .value {
+                    color: #1e293b;
+                    font-weight: 700;
+                }
+
+                .divider {
+                    color: #e2e8f0;
+                    margin: 0 0.5rem;
+                }
+            }
+
+            .toggle-btn {
+                font-size: 0.85rem;
+                padding: 0.5rem;
+                color: #64748b;
+
+                &:hover {
+                    color: var(--primary-color);
+                }
+            }
+        }
+
+        .question-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, opacity 0.3s ease-out, padding 0.3s;
+            opacity: 0;
+            background: #f8fafc;
+            border-top: 1px solid transparent;
+
+            &.open {
+                max-height: 1000px; // Sufficient height for images
+                opacity: 1;
+                padding: 1.5rem;
+                border-top-color: var(--surface-border);
+            }
+        }
+
+        // Image Grid inside Collapsible
+        .qp-grid {
+            display: flex;
+            flex-direction: row; // One row
+            width: 100%;
+            gap: 2rem;
+            box-sizing: border-box;
+
+            .qp-item {
+                flex: 1; // Occupy max available width equally
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                background-color: #ffffff;
+                border: 1px solid #e0e0e0;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                padding: 1.5rem;
+                box-sizing: border-box;
+
+                .lang-badge {
+                    margin-bottom: 1rem;
+                    font-size: 0.75rem;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    font-weight: 700;
+                    color: var(--text-color-secondary);
+                    background: #e2e8f0;
+                    padding: 4px 10px;
+                    border-radius: 4px;
+                }
+
+                .img-wrapper {
+                    width: 100%;
+                    display: flex;
+                    justify-content: center;
+
+                    .p-image {
+                        width: auto;
+                        display: block;
+
+                        img {
+                            width: auto;
+                            height: auto;
+                            max-width: 100%;
+                            max-height: 75vh; // Prevent vertical overflow
+                            display: block;
+                            border: 1px solid #f0f0f0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // --- 2. Custom Tabs Styling ---
+    .panel-tabs {
+        display: flex;
+        align-items: flex-end;
+        background: #f1f5f9;
+        border-bottom: 1px solid #dee2e6;
+        padding: 0.5rem 0.75rem 0;
+        flex-shrink: 0;
+        gap: 6px;
+        flex-wrap: wrap;
+        overflow-x: auto;
+
+        .tab-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.25rem;
+            background: transparent;
+            border: 1px solid transparent;
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            margin-bottom: -1px;
+            position: relative;
+            z-index: 0;
+            white-space: nowrap;
+
+            .tab-badge {
+                background: #cbd5e1;
+                color: #334155;
+                font-size: 0.7rem;
+                font-weight: 700;
+                padding: 2px 6px;
+                border-radius: 4px;
+                margin-left: 0.6rem;
+                transition: all 0.2s;
+            }
+
+            &:hover:not(.active) {
+                background: #e2e8f0;
+                color: #334155;
+            }
+
+            &.active {
+                background: #ffffff;
+                color: var(--primary-color);
+                z-index: 1;
+                border-color: #dee2e6;
+                border-bottom-color: #ffffff;
+                border-top: 3px solid var(--primary-color);
+                padding-top: calc(0.8rem - 3px);
+
+                .tab-badge {
+                    background: var(--primary-color);
+                    color: #ffffff;
+                }
+            }
+        }
+
+        @media (max-width: 768px) {
+            padding: 0.4rem 0.5rem 0;
+            gap: 4px;
+
+            .tab-item {
+                padding: 0.6rem 0.75rem;
+                font-size: 0.8rem;
+
+                .tab-badge {
+                    font-size: 0.65rem;
+                    padding: 1px 5px;
+                    margin-left: 0.4rem;
+                }
+
+                &.active {
+                    padding-top: calc(0.6rem - 3px);
+                }
+            }
+        }
+
+        @media (max-width: 480px) {
+            padding: 0.3rem 0.25rem 0;
+            gap: 2px;
+
+            .tab-item {
+                padding: 0.5rem 0.5rem;
+                font-size: 0.75rem;
+
+                i {
+                    display: none;
+                }
+
+                .tab-badge {
+                    font-size: 0.6rem;
+                    padding: 1px 4px;
+                    margin-left: 0.3rem;
+                }
+
+                &.active {
+                    padding-top: calc(0.5rem - 3px);
+                }
+            }
+        }
+    }
+
+    // --- 3. Content Area ---
+    .panel-content-area {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        position: relative;
+
+        .tab-pane {
+            height: 100%;
+            width: 100%;
+
+            &.fade-in {
+                animation: fadeIn 0.3s ease-in-out;
+            }
+
+            .section-label {
+                font-size: 1rem;
+                font-weight: 700;
+                color: var(--text-color);
+                margin-bottom: 0.5rem;
+                letter-spacing: -0.01em;
+            }
+
+            // Scrollbar styling
+            &::-webkit-scrollbar {
+                width: 6px;
+                
+            }
+
+            &::-webkit-scrollbar-thumb {
+                border-radius: 4px;
+            }
+
+
+            .section-block {
+                margin-bottom: 1rem;
+            }
+        }
+
+        .scrollable-pane {
+            overflow-y: auto;
+            padding: 0.75rem;
+        }
+
+        .fixed-pane {
+            overflow: hidden;
+            padding: 0;
+        }
+    }
+}
+
+// Global Animation
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

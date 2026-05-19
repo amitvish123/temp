@@ -1,0 +1,351 @@
+@use '@/common/styles/global' as *;
+@use "sass:color";
+
+.approver-review-page {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #f8fafc;
+
+    // --- Header ---
+    .review-header-bar {
+        flex: 0 0 auto;
+        height: 64px;
+        background: white;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        
+        // 1. Set position relative and justify-content
+        position: relative; 
+        justify-content: space-between; 
+        padding: 0 0.5rem; 
+
+        .btn-back {
+            margin: 0;
+            z-index: 2; // Ensure button is clickable above the title
+            padding: 0.75rem 0.9rem;
+        }
+
+        .page-title {
+            // 2. Center absolutely
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            
+            // 3. Reset Flex properties
+            flex: none; 
+            margin: 0; 
+            
+            font-size: 1.15rem;
+            color: var(--text-color);
+            text-align: center;
+            white-space: nowrap;
+
+            strong {
+                color: var(--primary-color);
+                font-weight: 700;
+            }
+        }
+    }
+
+    // --- Main Layout Container ---
+    .review-layout {
+        flex: 1;
+        display: flex;
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .loading-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        color: #64748b;
+    }
+
+    // --- Resizer Handle ---
+    .resizer-handle {
+        width: 12px;
+        margin: 0 -6px;
+        z-index: 10;
+        cursor: col-resize;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+
+        .resizer-line {
+            width: 1px;
+            height: 100%;
+            background: #e2e8f0;
+            transition: all 0.2s;
+        }
+
+        &:hover .resizer-line,
+        &.active .resizer-line {
+            width: 2px;
+            background: var(--primary-color);
+        }
+    }
+
+    /* --- LEFT PANEL SPLIT LAYOUT --- */
+    .left-panel-split {
+        display: flex;
+        flex-direction: column;
+        background: #f1f5f9;
+        padding: 0.5rem; // Reduced padding for better fit
+        border-right: 1px solid #e2e8f0;
+        overflow: hidden;
+        height: 100%; // Ensure it fills parent height
+
+        /* Common Header for Split Sections */
+        .half-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background: white;
+            border-bottom: 1px solid #f1f5f9;
+            flex-shrink: 0; // Prevent header from shrinking
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+
+            .section-label {
+                font-size: 0.9rem;
+                font-weight: 700;
+                color: var(--text-color);
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+
+                i {
+                    color: var(--primary-color);
+                }
+            }
+
+            .header-meta {
+                font-size: 0.8rem;
+                color: #64748b;
+                font-weight: 500;
+
+                .count-highlight {
+                    color: var(--primary-color);
+                    font-weight: 700;
+                    margin-left: 0.25rem;
+                }
+            }
+        }
+
+        /* 1. TOP HALF: Expert Recommendations */
+        .top-half-expert {
+            background: white;
+            border: 1px solid #e2e8f0; // Standard border color
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+
+            display: flex;
+            flex-direction: column;
+            min-height: 0; // CRITICAL for flex child scrolling
+
+            .vertical-scroll-container {
+                flex: 1; // Take remaining space
+                overflow-y: auto; // Enable scroll
+                padding: 1rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.75rem;
+
+                // Scrollbar styling
+                &::-webkit-scrollbar {
+                    width: 6px;
+                }
+
+                &::-webkit-scrollbar-thumb {
+                    background: #cbd5e1;
+                    border-radius: 4px;
+                }
+
+                &::-webkit-scrollbar-track {
+                    background: transparent;
+                }
+            }
+
+            // Expert Card Styles
+            .expert-card-vertical {
+                background: white;
+                border: 1px solid #e2e8f0;
+                border-radius: 8px;
+                padding: 0.75rem;
+                box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+                transition: all 0.2s;
+                display: flex;
+                flex-direction: column;
+                gap: 0.35rem;
+
+                &:hover {
+                    border-color: var(--primary-color);
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+                }
+
+                .expert-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+
+                    .expert-info {
+                        font-weight: 700;
+                        font-size: 0.9rem;
+                        color: var(--text-color);
+                        display: flex;
+                        align-items: center;
+                        gap: 0.5rem;
+                    }
+                }
+
+                .status-pill {
+                    font-size: 0.75rem;
+                    font-weight: 700;
+                    padding: 0.25rem 0.75rem;
+                    border-radius: 99px;
+                    line-height: 1;
+                    letter-spacing: 0.3px;
+                    border: 1px solid transparent;
+
+                    &.pill-success {
+                        background: #f0fdf4;
+                        color: #166534;
+                        border-color: #bbf7d0;
+                    }
+
+                    &.pill-warning {
+                        background: #fffbeb;
+                        color: #b45309;
+                        border-color: #fde68a;
+                    }
+                }
+
+                .expert-remarks {
+                    font-size: 0.9rem;
+                    color: #4b5563;
+                    line-height: 1.5;
+
+                    // Default behavior: wrap text normally
+                    white-space: normal;
+
+                    //  CSS Truncation for Single Line ---
+                    &.text-truncate-line {
+                        white-space: nowrap; // Force single line
+                        overflow: hidden; // Hide overflow
+                        text-overflow: ellipsis; // Add '...' at the end
+                        max-width: 100%; // Ensure it respects container width
+                        display: block;
+                    }
+                }
+
+                .btn-expand-remarks {
+                    align-self: flex-start;
+                    background: none;
+                    border: none;
+                    padding: 0;
+                    color: var(--primary-color);
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    cursor: pointer;
+                    margin-top: 0.25rem;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+        }
+
+        /* --- VERTICAL RESIZER (TRANSFORMING) --- */
+        .resizer-handle-vertical {
+            height: 11px;
+            width: 100%;
+            z-index: 10;
+            cursor: row-resize;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            background: transparent;
+
+            /* The Visual Element (Shape Shifter) */
+            .resizer-visual {
+                width: 32px;
+                height: 3px;
+                background-color: #cbd5e1;
+                /* Neutral Gray Pill */
+                border-radius: 8px;
+                transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+                /* Smooth Morph */
+            }
+
+            /* 2. Hover / Active State: Full Line */
+            &:hover,
+            &.active {
+                .resizer-visual {
+                    width: 100%;
+                    /* Expands to full width */
+                    background-color: var(--primary-color);
+                    /* Lights up */
+                }
+            }
+        }
+
+        /* 2. BOTTOM HALF: Claim Analysis CARD */
+        .bottom-half-analysis {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; // Ensure workspace scroll works
+            min-height: 0; // CRITICAL for flex child scrolling
+
+            // Scrollbar styling
+            &::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background: #cbd5e1;
+                border-radius: 4px;
+            }
+
+            &::-webkit-scrollbar-track {
+                background: transparent;
+            }
+        }
+    }
+
+    // --- RIGHT PANEL ---
+    .right-panel {
+        padding: 0.5rem;
+        background: #f1f5f9;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        overflow-y: auto;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

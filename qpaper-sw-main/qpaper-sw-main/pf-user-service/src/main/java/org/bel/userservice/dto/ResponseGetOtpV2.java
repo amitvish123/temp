@@ -1,0 +1,20 @@
+package org.bel.userservice.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class ResponseGetOtpV2 {
+	
+	String token;
+	
+	String message;
+	
+	String messageCode;
+
+}

@@ -1,0 +1,300 @@
+// --- VARIABLES ---
+$success-bg: #ecfdf5;
+$success-border: #d1fae5;
+$success-text: #065f46;
+$success-icon: #10b981;
+
+$card-border: #e2e8f0;
+$card-bg: #ffffff;
+$text-primary: #1e293b;
+$text-secondary: #64748b;
+$primary-color: #07739c;
+
+.success-page-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem;
+    animation: fadeIn 0.5s ease-out;
+    box-sizing: border-box; // Prevents padding from causing scroll
+
+    @media (max-width: 768px) {
+        padding: 0.5rem;
+    }
+
+    // 1. Header
+    .page-header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+
+        .btn-back {
+            padding: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            color: $text-primary;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: $text-primary;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    }
+
+    // 2. Success Banner
+    .success-banner {
+        background-color: $success-bg;
+        border: 1px solid $success-border;
+        border-radius: 8px;
+        padding: 1.5rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+
+        .banner-icon-wrapper {
+            margin-top: 2px;
+            flex-shrink: 0; // Prevent icon shrinking
+
+            i {
+                font-size: 1.5rem;
+                color: $success-icon;
+            }
+        }
+
+        .banner-content {
+            .banner-title {
+                font-size: 1.1rem;
+                font-weight: 600;
+                color: $success-text;
+                margin: 0 0 0.5rem 0;
+            }
+
+            .banner-desc {
+                font-size: 0.95rem;
+                color: $text-secondary;
+                margin: 0;
+                line-height: 1.5;
+            }
+        }
+    }
+
+    // 3. Compact Acknowledgement Section
+    .acknowledgement-section {
+        background: #fff;
+        border: 1px dashed $primary-color;
+        border-radius: 8px;
+        padding: 1rem; // Reduced padding for compactness
+        margin-bottom: 1.5rem;
+        background-color: rgba($primary-color, 0.02);
+        text-align: center; // Center content
+        width: 100%;
+        box-sizing: border-box;
+
+        .ack-details {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem; // Tighter gap
+
+            .ack-label {
+                font-size: 0.8rem;
+                color: $text-secondary;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                font-weight: 600;
+            }
+
+            .ack-number-badge {
+                font-family: 'Courier New', Courier, monospace;
+                font-size: 1.4rem; // Slightly smaller font
+                font-weight: 700;
+                color: $primary-color;
+                background: #fff;
+                padding: 0.35rem 1rem; // Compact padding
+                border-radius: 6px;
+                border: 1px solid #e2e8f0;
+                letter-spacing: 1px;
+                word-break: break-all; // Prevents overflow on very small screens
+                max-width: 100%;
+            }
+
+            .ack-subtext {
+                font-size: 0.75rem;
+                color: #94a3b8;
+            }
+        }
+    }
+
+    // 4. Info Cards
+    .info-card {
+        background: $card-bg;
+        border: 1px solid $card-border;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        overflow: hidden;
+
+        .card-header {
+            background-color: #f8fafc;
+            padding: 0.75rem 1.5rem;
+            border-bottom: 1px solid $card-border;
+
+            h3 {
+                margin: 0;
+                font-size: 0.95rem;
+                font-weight: 600;
+                color: $text-primary;
+                text-transform: uppercase;
+            }
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .summary-row {
+            display: flex;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f1f5f9;
+
+            &:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+
+            &:first-child {
+                padding-top: 0;
+            }
+
+            .label {
+                flex: 0 0 200px;
+                color: $text-secondary;
+                font-size: 0.95rem;
+            }
+
+            .value {
+                color: $text-primary;
+                font-weight: 500;
+                font-size: 0.95rem;
+            }
+
+            @media (max-width: 500px) {
+                flex-direction: column;
+                gap: 0.25rem;
+
+                .label {
+                    flex: auto;
+                }
+            }
+        }
+
+        .next-steps-list {
+            margin: 0;
+            padding-left: 1.25rem;
+
+            li {
+                margin-bottom: 0.5rem;
+                color: $text-primary;
+                font-size: 0.9rem;
+
+                &::marker {
+                    color: $text-secondary;
+                }
+            }
+        }
+    }
+
+    // 5. Footer Actions (Bottom Right)
+    .footer-action {
+        display: flex;
+        justify-content: flex-end; // Push to right
+        align-items: center;
+        gap: 1rem;
+        margin-top: 0rem;
+        padding-top: 1rem;
+
+        .btn-print {
+            background-color: #fff;
+            color: $primary-color;
+            border: 1px solid $primary-color;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+
+            &:hover {
+                background-color: rgba($primary-color, 0.05);
+            }
+        }
+
+        .btn-dashboard {
+            background-color: $primary-color;
+            border: none;
+            padding: 0.75rem 2rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba($primary-color, 0.2);
+
+            &:hover {
+                box-shadow: 0 6px 8px rgba($primary-color, 0.3);
+                transform: translateY(-1px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            flex-direction: column-reverse;
+
+            .btn-print,
+            .btn-dashboard {
+                width: 100%;
+            }
+        }
+    }
+}
+
+// --- PRINT STYLES ---
+@media print {
+    .layout-topbar,
+    .no-print,
+    .btn-print,
+    .footer-action,
+    .page-header .back-btn {
+        display: none !important;
+    }
+
+    .success-page-container {
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        max-width: none;
+    }
+
+    .info-card,
+    .acknowledgement-section,
+    .success-banner {
+        border: 1px solid #ddd;
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

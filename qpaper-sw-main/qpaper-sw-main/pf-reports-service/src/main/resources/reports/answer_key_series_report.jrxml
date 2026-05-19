@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+                                  http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="answer_key_series_report"
+              pageWidth="595" pageHeight="842"
+              orientation="Portrait"
+              columnWidth="535" leftMargin="30" rightMargin="30"
+              topMargin="20" bottomMargin="20"
+              uuid="2b58ea91-8b1b-4d64-b678-f437e33c2d73"
+              isSummaryNewPage="true"
+>
+
+    <style name="headerStyle" fontName="DejaVu Sans" fontSize="10" isBold="true"
+           hTextAlign="Center" vTextAlign="Middle"/>
+    <style name="cellStyle"   fontName="DejaVu Sans" fontSize="9"
+           hTextAlign="Center" vTextAlign="Middle"/>
+    <style name="cellBold"    fontName="DejaVu Sans" fontSize="9" isBold="true"
+           hTextAlign="Center" vTextAlign="Middle"/>
+
+    <parameter name="EXAM_IDENTIFIER"        class="java.lang.String"/>
+    <parameter name="SUBJECT"                class="java.lang.String"/>
+    <parameter name="SERIES_LABEL"           class="java.lang.String"/>
+    <parameter name="TOTAL_QUESTIONS"        class="java.lang.Integer"/>
+    <parameter name="MAX_MARKS"              class="java.lang.String"/>
+    <parameter name="QUESTIONS_DROPPED"      class="java.lang.Integer"/>
+    <parameter name="QUESTIONS_FOR_SCORING"  class="java.lang.Integer"/>
+    <parameter name="NUM_COLUMNS"            class="java.lang.Integer"/>
+    <parameter name="GENERATED_AT"           class="java.lang.String"/>
+    <parameter name="DROPPED_QUESTIONS_LIST" class="java.lang.String"/>
+    <parameter name="ENDORSEMENT_DATA"       class="net.sf.jasperreports.engine.JRDataSource"/>
+    <parameter name="ENDORSEMENT_SUBREPORT"  class="net.sf.jasperreports.engine.JasperReport"/>
+    <parameter name="EXAM_YEAR"  class="java.lang.String"/>
+    <parameter name="EXAM_DATE"  class="java.lang.String"/>
+    <field name="col1QNo"  class="java.lang.Integer"/>
+    <field name="col1Key"  class="java.lang.String"/>
+    <field name="col2QNo"  class="java.lang.Integer"/>
+    <field name="col2Key"  class="java.lang.String"/>
+    <field name="col3QNo"  class="java.lang.Integer"/>
+    <field name="col3Key"  class="java.lang.String"/>
+    <field name="col4QNo"  class="java.lang.Integer"/>
+    <field name="col4Key"  class="java.lang.String"/>
+    <field name="col5QNo"  class="java.lang.Integer"/>
+    <field name="col5Key"  class="java.lang.String"/>
+
+    <!--
+        pageHeader band layout (band height=120):
+          y=0  h=14 : Generated timestamp
+          y=14 h=26 : Exam title
+          y=40 h=20 : Series | Subject
+          y=60 h=20 : Total Questions | Maximum Marks
+          y=80 h=20 : No. of Questions Dropped | No. of Questions for Scoring
+          y=100 h=20: Column headers (Q.No / Key x5)
+        Total = 120
+    -->
+    <pageHeader>
+        <band height="140" splitType="Stretch">
+            <!-- Exam Title -->
+            <textField>
+                <reportElement x="0" y="14" width="535" height="26"
+                               uuid="4633eb42-36a3-43f7-aa23-9adeb1317c9a"/>
+                <box><pen lineWidth="1.0"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="13" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{EXAM_IDENTIFIER} + "  (" + $P{EXAM_YEAR} + ")"]]></textFieldExpression>
+            </textField>
+
+            <!-- Row 1 (y=40): Series | Subject -->
+            <staticText>
+                <reportElement x="0" y="40" width="134" height="20"
+                               uuid="43f8c740-b387-421a-a1e1-f673bbf2db6e"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Series]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="134" y="40" width="60" height="20"
+                               uuid="c40b2342-3ed1-48b1-a40f-965bc7b5b35b"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="11" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{SERIES_LABEL}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="194" y="40" width="134" height="20"
+                               uuid="6b847091-9177-443f-9491-477779dd410b"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Subject]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="328" y="40" width="207" height="20"
+                               uuid="f169c16d-a971-43b6-a6c2-06bbe7067d61"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{SUBJECT}]]></textFieldExpression>
+            </textField>
+
+            <!-- Row 2 (y=60): Total Questions | Maximum Marks -->
+            <staticText>
+                <reportElement x="0" y="60" width="134" height="20"
+                               uuid="54b3ffe3-c7cb-45da-89b8-356430151969"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Total Questions]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="134" y="60" width="60" height="20"
+                               uuid="ea46dfac-2d28-40eb-ac3b-fbad5b6a5b7a"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{TOTAL_QUESTIONS}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="194" y="60" width="207" height="20"
+                               uuid="bfda9cca-a365-45da-8780-efbc53227264"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Maximum Marks]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="401" y="60" width="134" height="20"
+                               uuid="977f33f9-59c0-44d6-8236-91af622689f9"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{MAX_MARKS}]]></textFieldExpression>
+            </textField>
+
+            <!-- Row 3 (y=80): No. of Questions Dropped | No. of Questions for Scoring -->
+            <staticText>
+                <reportElement x="0" y="80" width="134" height="20"
+                               uuid="7dbe6ec4-9bd9-4e12-b73d-b923cfdd38ed"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[No. of Questions Dropped]]></text>
+            </staticText>
+            <!-- Row 4 (y=100): Exam Date -->
+            <staticText>
+                <reportElement x="0" y="100" width="134" height="20"
+                               uuid="a9f1c001-0000-0000-0000-000000000010"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Exam Date]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="134" y="100" width="401" height="20"
+                               uuid="a9f1c002-0000-0000-0000-000000000011"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{EXAM_DATE}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="134" y="80" width="60" height="20"
+                               uuid="d26f077f-70f9-408d-9f63-b6668e0d49c6"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{QUESTIONS_DROPPED}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="194" y="80" width="207" height="20"
+                               uuid="23fc818b-413a-411a-a457-e48f38480523"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[No. of Questions taken for Scoring]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="401" y="80" width="134" height="20"
+                               uuid="d77f7074-719d-4671-9745-dd6fd1e962c3"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{QUESTIONS_FOR_SCORING}]]></textFieldExpression>
+            </textField>
+
+            <!-- Column Headers (y=100): 5 cols x 107px (Q.No=54, Key=53) -->
+
+            <!-- COL 1: x=0 -->
+            <staticText>
+                <reportElement x="0" y="120" width="54" height="20"
+                               uuid="b8ac2c87-9b0d-4482-94f0-0d427ebadbeb">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 1]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.8"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Q. No.]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="54" y="120" width="53" height="20"
+                               uuid="ddc7755c-2fc9-489f-8505-f5edd6e1e613">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 1]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.8"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Key]]></text>
+            </staticText>
+
+            <!-- COL 2: x=107 -->
+            <staticText>
+                <reportElement x="107" y="120" width="54" height="20"
+                               uuid="df914657-76f0-4544-aedd-233d0e74d79d">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 2]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.8"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Q. No.]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="161" y="120" width="53" height="20"
+                               uuid="49ef2f3d-2ae9-4a9e-b913-0eebbcb22fed">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 2]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.8"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Key]]></text>
+            </staticText>
+
+            <!-- COL 3: x=214 -->
+            <staticText>
+                <reportElement x="214" y="120" width="54" height="20"
+                               uuid="11ca9ce4-be2f-46df-bf3f-51ef602cf835">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 3]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.8"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Q. No.]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="268" y="120" width="53" height="20"
+                               uuid="f2c1449e-1c66-4c1a-bf7b-6bf0ea66ebab">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 3]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.8"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Key]]></text>
+            </staticText>
+
+            <!-- COL 4: x=321 -->
+            <staticText>
+                <reportElement x="321" y="120" width="54" height="20"
+                               uuid="3315b069-5bb0-4afd-b64a-affe4ad8ae4d">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 4]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.8"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Q. No.]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="375" y="120" width="53" height="20"
+                               uuid="52868564-e4fd-4d31-bc46-95acb99bf6d9">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 4]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.8"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Key]]></text>
+            </staticText>
+
+            <!-- COL 5: x=428 -->
+            <staticText>
+                <reportElement x="428" y="120" width="54" height="20"
+                               uuid="8203d59b-4808-4528-a30f-5d27f8256489">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 5]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.8"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Q. No.]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="482" y="120" width="53" height="20"
+                               uuid="01cd7406-e0e1-4e4a-9e67-96da5b930a9d">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 5]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.8"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Key]]></text>
+            </staticText>
+
+        </band>
+    </pageHeader>
+
+    <detail>
+        <band height="16" splitType="Stretch">
+
+            <!-- COL 1: x=0 -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="0" width="54" height="16" uuid="b2444e9a-cbf2-4027-a336-193f2d6cdd41">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 1]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{col1QNo}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="54" y="0" width="53" height="16" uuid="98ed7552-4f6a-43e2-97f7-2feed217171d">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 1]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{col1Key}]]></textFieldExpression>
+            </textField>
+
+            <!-- COL 2: x=107 -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="107" y="0" width="54" height="16" uuid="557cecd2-d810-4016-8516-b9afb28556d2">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 2]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{col2QNo}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="161" y="0" width="53" height="16" uuid="11700919-4394-4fc3-953b-cc1c6c5e0a12">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 2]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{col2Key}]]></textFieldExpression>
+            </textField>
+
+            <!-- COL 3: x=214 -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="214" y="0" width="54" height="16" uuid="cbfa0960-204b-46d8-a037-47c4b9328162">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 3]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{col3QNo}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="268" y="0" width="53" height="16" uuid="0d8a25e6-9273-41e5-80d1-85c8c353af73">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 3]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{col3Key}]]></textFieldExpression>
+            </textField>
+
+            <!-- COL 4: x=321 -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="321" y="0" width="54" height="16" uuid="43ec1661-5ccb-464e-a38f-839bd9a71018">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 4]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{col4QNo}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="375" y="0" width="53" height="16" uuid="07c2768d-c86e-4999-9b53-5a1f2438a9ea">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 4]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{col4Key}]]></textFieldExpression>
+            </textField>
+
+            <!-- COL 5: x=428 -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="428" y="0" width="54" height="16" uuid="36a66339-6a6b-4348-9318-3754d6be0951">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 5]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{col5QNo}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="482" y="0" width="53" height="16" uuid="a9d4bb41-7b33-446c-aa8b-2ab068c88062">
+                    <printWhenExpression><![CDATA[$P{NUM_COLUMNS} >= 5]]></printWhenExpression>
+                </reportElement>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{col5Key}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail><summary>
+    <band height="400" splitType="Stretch">
+
+        <!-- Intro text -->
+        <staticText>
+            <reportElement x="0" y="0" width="535" height="40"
+                           uuid="ee001001-0000-0000-0000-000000000001"/>
+            <textElement textAlignment="Left" verticalAlignment="Top">
+                <font fontName="DejaVu Sans" size="9"/>
+            </textElement>
+            <text><![CDATA[The Representation(s) received for the following question(s) were reviewed, and the final answer key for those question(s) has been endorsed by the expert(s) as follows:]]></text>
+        </staticText>
+
+        <!-- Q.No. header -->
+        <staticText>
+            <reportElement x="0" y="45" width="130" height="20"
+                           uuid="ee001002-0000-0000-0000-000000000002"/>
+            <box><pen lineWidth="0.8"/></box>
+            <textElement textAlignment="Center" verticalAlignment="Middle">
+                <font fontName="DejaVu Sans" size="9" isBold="true"/>
+            </textElement>
+            <text><![CDATA[Q.No.]]></text>
+        </staticText>
+
+        <!-- Expert(s) header -->
+        <staticText>
+            <reportElement x="130" y="45" width="405" height="20"
+                           uuid="ee001003-0000-0000-0000-000000000003"/>
+            <box><pen lineWidth="0.8"/></box>
+            <textElement textAlignment="Center" verticalAlignment="Middle">
+                <font fontName="DejaVu Sans" size="9" isBold="true"/>
+            </textElement>
+            <text><![CDATA[Expert(s)]]></text>
+        </staticText>
+
+        <!-- Subreport -->
+        <subreport>
+            <reportElement x="0" y="65" width="535" height="320"
+                           uuid="ee001004-0000-0000-0000-000000000004"/>
+            <dataSourceExpression><![CDATA[$P{ENDORSEMENT_DATA}]]></dataSourceExpression>
+            <subreportExpression><![CDATA[$P{ENDORSEMENT_SUBREPORT}]]></subreportExpression>
+        </subreport>
+
+    </band>
+</summary>
+
+</jasperReport>

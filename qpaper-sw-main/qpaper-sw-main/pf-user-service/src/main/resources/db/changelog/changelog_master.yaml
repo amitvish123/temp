@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - include:
+      file: changelog_user.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changelog_emp.sql
+      relativeToChangelogFile: true
+

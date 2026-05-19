@@ -1,0 +1,43 @@
+@use '@/common/styles/variables' as *;
+.attachment-actions {
+    // --- Local Variables ---
+    $action-bg: color-mix(in srgb, var(--primary-color) 8%, white);
+    $action-border: color-mix(in srgb, var(--primary-color) 18%, white);
+    $action-divider: color-mix(in srgb, var(--primary-color) 12%, white);
+    $action-hover-bg: color-mix(in srgb, var(--primary-color) 14%, white);
+
+    // --- Layout & Box Model ---
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    overflow: hidden;
+
+    // --- Visuals ---
+    background: $action-bg;
+    // border: 1px solid $action-border;
+    // border-radius: 8px;
+
+    .btn-attachment {
+        // --- Dimensions & Spacing ---
+        width: 26px !important;
+        min-width: 26px !important;
+        height: 26px !important;
+        margin: 0 !important;
+        
+        // --- Visual Overrides ---;
+        color: var(--primary-color) !important;
+        border-right: 1px solid $action-divider;
+        border-radius: 0 !important;
+
+        // --- Icons ---
+        .pi {
+            font-size: 0.75rem;
+        }
+
+        // --- States ---
+        &:hover {
+            background: $action-hover-bg !important;
+            color: var(--primary-color) !important;
+        }
+    }
+}

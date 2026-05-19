@@ -1,0 +1,75 @@
+{
+  "info": {
+    "_postman_id": "cd2b1014-9821-4a2a-a3e1-b328bf7bb983",
+    "name": "SPRING-GATEWAY",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48671535",
+    "_collection_link": "https://go.postman.co/collection/48671535-cd2b1014-9821-4a2a-a3e1-b328bf7bb983?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"firstName\":\"Candidate3\",\n    \"LastName\":\"UPSC\",\n    \"emailId\": \"candidate3.user@example.com\",\n    \"username\": \"7878787871\",\n    \"password\": \"@Bstc123\"\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8077/pf-user-service/user/_create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8077",
+          "path": [
+            "pf-user-service",
+            "user",
+            "_create"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Authenticate Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    //\"username\": \"9999999994\",//admin1\r\n   //\"username\": \"9999999997\", //candidate1\r\n    \"username\": \"9999999995\", //expert1\r\n   // \"username\": \"9999999993\", //reviewer1(approver)\r\n    //\"username\": \"TEST_PF_ORG_PF_USER\", //user from other tenant than upsc\r\n    \"password\": \"@Bstc123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8077/pf-user-service/auth/_authenticate",
+          "host": [
+            "localhost"
+          ],
+          "port": "8077",
+          "path": [
+            "pf-user-service",
+            "auth",
+            "_authenticate"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

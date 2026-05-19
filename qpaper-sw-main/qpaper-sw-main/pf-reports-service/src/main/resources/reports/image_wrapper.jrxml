@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- image_wrapper.jrxml
+     Purpose : Wraps a single BufferedImage (from an image attachment OR a
+               PDF-page-rendered-as-image) into one Jasper page.
+
+     Page dimensions MUST match exam_objections_report_studio.jrxml:
+       pageWidth="842"  pageHeight="595"  orientation="Landscape"
+       leftMargin="20"  rightMargin="20"  topMargin="20"  bottomMargin="20"
+       Usable band area: width=802, height=555
+-->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+              http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="image_wrapper"
+              pageWidth="842"
+              pageHeight="595"
+              orientation="Landscape"
+              columnWidth="802"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20"
+              whenNoDataType="AllSectionsNoDetail"
+              uuid="3f2504e0-4f89-11d3-9a0c-0305e82c3301">
+
+    <!-- ATTACHMENT_IMAGE: the image to render; null triggers placeholder text -->
+    <parameter name="ATTACHMENT_IMAGE" class="java.awt.image.BufferedImage">
+        <defaultValueExpression><![CDATA[null]]></defaultValueExpression>
+    </parameter>
+
+    <parameter name="PAGE_WIDTH" class="java.lang.Integer">
+        <defaultValueExpression><![CDATA[842]]></defaultValueExpression>
+    </parameter>
+
+    <parameter name="PAGE_HEIGHT" class="java.lang.Integer">
+        <defaultValueExpression><![CDATA[595]]></defaultValueExpression>
+    </parameter>
+
+    <!-- Shown when ATTACHMENT_IMAGE is null (download failure / unsupported type) -->
+    <parameter name="PLACEHOLDER_MESSAGE" class="java.lang.String">
+        <defaultValueExpression><![CDATA["[ Attachment not available ]"]]></defaultValueExpression>
+    </parameter>
+
+    <queryString><![CDATA[]]></queryString>
+
+    <background>
+        <band splitType="Stretch"/>
+    </background>
+
+    <!--
+        Using TITLE band (not DETAIL) so each fill() call always produces
+        exactly ONE page, regardless of data source.
+        Usable area inside margins: width=802, height=555
+    -->
+    <title>
+        <band height="555" splitType="Prevent">
+
+            <!-- CASE 1: Image present — render full page, retain aspect ratio -->
+            <image scaleImage="FillFrame"
+                   hAlign="Center"
+                   vAlign="Middle"
+                   isUsingCache="false"
+                   isLazy="false">
+                <reportElement x="0" y="0" width="802" height="555"
+                               uuid="7f6b1e9c-5c24-4c8a-9c32-2a5b3f7e9d11">
+                    <printWhenExpression><![CDATA[$P{ATTACHMENT_IMAGE} != null]]></printWhenExpression>
+                </reportElement>
+                <imageExpression><![CDATA[$P{ATTACHMENT_IMAGE}]]></imageExpression>
+            </image>
+
+            <!-- CASE 2: Image null — placeholder message centred vertically -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="252" width="802" height="50"
+                               uuid="c4d92a81-8e3d-4f6a-b7c1-1e2a6b8f4d55">
+                    <printWhenExpression><![CDATA[$P{ATTACHMENT_IMAGE} == null]]></printWhenExpression>
+                </reportElement>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="12" isItalic="true"/>
+                </textElement>
+                <textFieldExpression>
+                    <![CDATA[($P{PLACEHOLDER_MESSAGE} != null && !$P{PLACEHOLDER_MESSAGE}.isEmpty())
+                        ? $P{PLACEHOLDER_MESSAGE}
+                        : "[ Attachment not available ]"]]>
+                </textFieldExpression>
+            </textField>
+
+        </band>
+    </title>
+
+</jasperReport>

@@ -1,0 +1,740 @@
+@use '@/common/styles/variables' as *;
+@use "sass:color";
+
+.dashboard-container {
+    width: 100%;
+    // padding: 1rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    // gap: 1rem;
+    overflow: hidden;
+
+    // --- 1. HEADER SECTION ---
+    .dashboard-header {
+        flex-shrink: 0;
+        // Make header card-style and a bit bigger, similar to AdminDashboard
+        padding: 1rem 1.5rem 1rem 0.75rem; // Reduced left padding
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fff;
+        z-index: 10;
+        gap: 2rem; // Spacing between the 3 main sections
+
+        .header-left-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 520px;
+
+            .exam-info-card {
+                display: flex;
+                align-items: center;
+                background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                padding: 0.45rem 1.1rem;
+                min-width: fit-content;
+                box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+
+                .info-item {
+                    display: flex;
+                    flex-direction: column;
+                    padding: 0 1rem;
+
+                    &:first-child {
+                        padding-left: 0;
+                        border-right: 1px solid #cbd5e1;
+                    }
+
+                    &:last-child {
+                        padding-right: 0;
+                        border-left: 1px solid #cbd5e1;
+                        padding-left: 1rem;
+                        align-items: center;
+                    }
+
+                    .label {
+                        font-size: 0.65rem;
+                        text-transform: uppercase;
+                        color: #64748b;
+                        font-weight: 700;
+                        line-height: 1;
+                        margin-bottom: 2px;
+                    }
+
+                    .value {
+                        font-size: 0.9rem;
+                        font-weight: 700;
+                        color: #1e293b;
+                        line-height: 1.2;
+                        white-space: nowrap;
+                    }
+
+                    &.subject .value {
+                        color: var(--primary-color);
+                    }
+                }
+            }
+        }
+
+        .header-right-group {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+
+            .btn-icon {
+                height: min-content;
+                width: min-content;
+                padding: 12px;
+                border-radius: 10px;
+                color: #0f172a;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+                font-size: 14px;
+
+                .p-button-label {
+                    font-weight: 500;
+                }
+
+
+                &:hover {
+                    background: #eef2f7;
+                    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+                }
+
+                .p-button-icon {
+                    font-size: 1.1rem;
+                }
+            }
+        }
+    }
+
+    // --- 1b. UPLOAD BAR ---
+    .upload-bar {
+        display: grid;
+        grid-template-columns: 2fr 2fr 1fr;
+        gap: 1rem;
+        padding: 0.5rem 0.25rem;
+        background: #f8fafc;
+
+        &.blurred {
+            filter: blur(4px);
+            pointer-events: none;
+            user-select: none;
+            transition: filter 0.3s ease, pointer-events 0.3s ease;
+        }
+
+        .bulk-assign-card {
+            border-color: #c7d2fe;
+            background: #f5f3ff;
+
+            .upload-info {
+                min-width: 0;
+            }
+
+            .upload-actions {
+                min-width: 0;
+            }
+
+            .p-button {
+                background: var(--primary-color);
+                border-color: var(--primary-color);
+                color: #ffffff;
+
+                &:not(:disabled):hover {
+                    background: color-mix(in srgb, var(--primary-color), black 12%);
+                    border-color: color-mix(in srgb, var(--primary-color), black 12%);
+                }
+
+                &:disabled {
+                    opacity: 0.5;
+                }
+            }
+        }
+
+        .upload-card {
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+            .upload-info {
+                min-width: 240px;
+            }
+
+            .upload-title {
+                font-size: 0.9rem;
+                font-weight: 700;
+                color: #0f172a;
+            }
+
+            .upload-sub {
+                font-size: 0.75rem;
+                color: #64748b;
+                margin-top: 2px;
+            }
+
+            .upload-input {
+                display: none;
+            }
+
+            .upload-actions {
+                margin-left: auto;
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 0.6rem;
+                min-width: 320px;
+            }
+
+            .upload-file-chip {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.35rem;
+                padding: 0.2rem 0.35rem 0.2rem 0.55rem;
+                border-radius: 999px;
+                background: #eef2ff;
+                border: 1px solid #e0e7ff;
+                color: #1e293b;
+                max-width: 260px;
+                box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+
+                .file-name {
+                    font-size: 0.75rem;
+                    font-weight: 600;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+            }
+
+            .btn-upload {
+                height: 36px;
+                padding: 0 0.9rem;
+                font-size: 0.85rem;
+                font-weight: 600;
+                background: var(--primary-color);
+                border: 1px solid var(--primary-color);
+                color: #ffffff;
+
+                &:hover {
+                    background: color-mix(in srgb, var(--primary-color), black 12%);
+                    border-color: color-mix(in srgb, var(--primary-color), black 12%);
+                }
+            }
+
+            .btn-remove-file {
+                width: 22px;
+                height: 22px;
+                border-radius: 999px;
+                border: 1px solid #c7d2fe;
+                background: #ffffff;
+                color: #475569;
+                padding: 0;
+
+                &:hover {
+                    background: #fee2e2;
+                    border-color: #fecaca;
+                    color: #dc2626;
+                }
+
+                .p-button-icon {
+                    font-size: 0.65rem;
+                }
+            }
+        }
+    }
+
+    // --- Responsive: Upload Bar & Header ---
+    @media (max-width: 1200px) {
+        .upload-bar {
+            grid-template-columns: 1fr;
+            padding: 0.5rem 0.5rem;
+        }
+
+        .upload-bar .upload-card {
+            align-items: flex-start;
+        }
+
+        .upload-bar .upload-actions {
+            width: 100%;
+            min-width: 0;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .upload-bar .upload-file-chip {
+            max-width: 100%;
+        }
+    }
+
+    @media (max-width: 992px) {
+        .dashboard-header {
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .header-right-group {
+            width: 100%;
+            justify-content: flex-end;
+        }
+    }
+
+    // --- 2. TABLE CARD (The Container for DataTable) ---
+    .table-card {
+        background: #fff;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        margin: 0 0.25rem;
+        min-height: 0; // CRITICAL: Allows flex child to scroll
+        overflow: hidden;
+        transition: filter 0.3s ease, pointer-events 0.3s ease;
+        display: flex;
+        flex-direction: column;
+
+        > .question-table {
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+
+        // Blur effect when exam or subject is not selected
+        &.blurred {
+            filter: blur(4px);
+            pointer-events: none;
+            user-select: none;
+        }
+    }
+
+    // --- 3. TABLE STYLES ---
+    .question-table {
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+
+        .p-paginator {
+            flex-shrink: 0; // Don't shrink the paginator
+            padding: 0.4rem 0.5rem;
+            font-size: 0.85rem;
+
+            .p-paginator-first,
+            .p-paginator-prev,
+            .p-paginator-next,
+            .p-paginator-last,
+            .p-paginator-page {
+                min-width: 2rem;
+                width: 2rem;
+                height: 2rem;
+                margin: 0 0.1rem;
+                font-size: 0.85rem;
+                padding: 0;
+            }
+
+            .p-paginator-page.p-highlight {
+                min-width: 2rem;
+                width: 2rem;
+                height: 2rem;
+                font-size: 0.85rem;
+            }
+
+            .p-dropdown {
+                height: 2rem;
+                align-items: center;
+
+                .p-dropdown-label {
+                    padding: 0.25rem 0.5rem;
+                    font-size: 0.85rem;
+                    line-height: 1.5rem;
+                }
+
+                .p-dropdown-trigger {
+                    width: 2rem;
+                }
+            }
+        }
+
+        // HEADERS
+        .p-datatable-thead>tr>th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 0.85rem 1rem;
+            border-bottom: 2px solid #e2e8f0;
+
+            // Center ID, key answer, recommendation, contests, and action headers
+            &:first-child,
+            &:nth-child(3),
+            &:nth-child(4),
+            &:nth-child(7),
+            &:last-child {
+                text-align: center;
+
+                .p-column-header-content {
+                    justify-content: center;
+                }
+            }
+        }
+
+        // BODY CELLS
+        .p-datatable-tbody>tr>td {
+            padding: 0.75rem 1rem;
+            vertical-align: top;
+            font-size: 0.95rem;
+            color: var(--text-color);
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .col-answer {
+            text-align: center;
+        }
+
+        .col-recommendation {
+            text-align: center;
+
+            .recommendation-cell-wrapper {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                flex-direction: column;
+
+                .btn-edit-recommendation {
+                    width: 2rem;
+                    height: 2rem;
+                    color: #64748b;
+
+                    &:hover {
+                        color: var(--primary-color);
+                        background: #f1f5f9;
+                    }
+                }
+            }
+        }
+
+        .answer-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 42px;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .answer-pill.alt {
+            background: #eef2ff;
+            border-color: #c7d2fe;
+            color: #4338ca;
+
+            &.status-badge {
+                border-radius: 6px;
+                padding: 0.25rem 0.5rem;
+                font-size: 0.75rem;
+                width: auto;
+                min-width: 0;
+                white-space: nowrap;
+                background: #fff7ed;
+                border-color: #fed7aa;
+                color: #9a3412;
+            }
+        }
+
+        .q-no {
+            font-weight: 700;
+            color: #64748b;
+        }
+
+        .col-id {
+            text-align: center;
+        }
+
+        .col-text {
+            // 1. Force PrimeReact to allow wrapping in this specific column
+            white-space: normal !important; 
+            
+            .dynamic-question-cell {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                // 2. CRITICAL: Allows text to truncate properly inside a flex container
+                min-width: 0; 
+
+                .question-text-area {
+                    font-size: 0.9rem;
+                    line-height: 1.5;
+                    color: #334155;
+                    word-break: break-word; 
+                    // 3. Allows wrapping but respects user's original line breaks
+                    white-space: pre-wrap; 
+                    transition: max-height 0.3s ease;
+                }
+
+                &.is-collapsed {
+                    .question-text-area {
+                        display: -webkit-box;
+                        -webkit-line-clamp: 2; 
+                        line-clamp: 2; 
+                        -webkit-box-orient: vertical;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+                }
+
+                &.is-expanded {
+                    .question-text-area {
+                        display: block;
+                        -webkit-line-clamp: unset;
+                        line-clamp: unset;
+                    }
+                }
+
+                .read-more-toggle {
+                    background: none;
+                    border: none;
+                    padding: 4px 0 0 0;
+                    margin-top: 4px;
+                    color: var(--primary-color);
+                    font-size: 0.75rem;
+                    font-weight: 700;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
+                    width: fit-content;
+
+                    i {
+                        font-size: 0.6rem;
+                    }
+
+                    &:hover {
+                        text-decoration: underline;
+                        opacity: 0.8;
+                    }
+                }
+            }
+        }
+
+        .col-resource {
+            .resource-cell {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-weight: 500;
+                color: #0f172a;
+
+                i {
+                    color: #94a3b8;
+                    font-size: 0.9rem;
+                }
+            }
+
+            .resource-empty {
+                color: #cbd5e1;
+                font-style: italic;
+                padding-left: 1.5rem;
+            }
+        }
+
+        // CONTESTS COUNT COLUMN
+        .col-contests {
+            text-align: center;
+
+            .contests-count-cell {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                .count-badge {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 0.9rem;
+                    font-weight: 600;
+                    color: #334155;
+                }
+            }
+        }
+
+        // ACTION COLUMN (Buttons)
+        .col-action {
+            text-align: center;
+
+            .action-btn {
+                height: 32px;
+                width: auto;
+                padding: 0 1rem;
+                font-size: 0.85rem;
+
+                // "Assign" button style
+                &.btn-assign {
+                    background: #fff;
+                    color: var(--primary-color);
+                    border: 1px solid var(--primary-color);
+
+                    &:hover {
+                        background: var(--primary-color);
+                        color: white;
+                    }
+                }
+
+                // "Edit" button style
+                &.btn-edit {
+                    background: #fff;
+                    color: #64748b;
+                    border: 1px solid #cbd5e1;
+                    min-width: 104px;
+
+                    &:hover {
+                        background: #f8fafc;
+                        color: var(--primary-color);
+                        border-color: var(--primary-color);
+                    }
+                }
+            }
+        }
+    }
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// --- THE SIDE DOCK (Interactive & Separate) ---
+.reading-pane {
+    position: fixed;
+    bottom: 2.3rem;
+    left: 4px; // Floating off the edge
+    width: 800px;
+    height: 71.5%;
+    background: #ffffff;
+    border-radius: 12px;
+    z-index: 100; // High enough to be on top, but below Tooltips
+    display: flex;
+    flex-direction: column;
+
+    // The "Modern Separation" Trick: 
+    // A thick border-left and a massive shadow to create a 'separate layer' feel
+    border: 1px solid #e2e8f0;
+    // border-top: 6px solid var(--primary-color);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04), 0 0 0 1000px rgba(0, 0, 0, 0);
+    // Note: The transparent shadow above ensures we don't block clicks outside the pane
+
+    animation: slideInLeft 0.4s cubic-bezier(0.05, 0.7, 0.1, 1);
+
+    .pane-header {
+        background: #f8fafc;
+        padding: 0.55rem 1.25rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e2e8f0;
+        border-radius: 12px 12px 0 0;
+
+        .pane-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            i {
+                color: var(--primary-color);
+            }
+        }
+    }
+
+    .pane-body {
+        flex: 1;
+        padding: 1.25rem;
+        overflow-y: auto;
+        border-radius: 0 0 12px 12px;
+
+        .full-text {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #334155;
+            white-space: pre-wrap;
+        }
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-110%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+// --- PRINT VIEW ---
+.print-view {
+    display: none;
+
+    &__title {
+        font-size: 15px;
+        margin-bottom: 4px;
+    }
+
+    &__subtitle {
+        font-size: 12px;
+        color: #555;
+        margin-bottom: 16px;
+    }
+
+    &__table {
+        border-collapse: collapse;
+        width: 40%;
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px 16px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        th {
+            background: #f0f0f0;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) td {
+            background: #fafafa;
+        }
+    }
+}
+
+@media print {
+    .print-view {
+        display: block;
+        padding: 32px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    }
+}

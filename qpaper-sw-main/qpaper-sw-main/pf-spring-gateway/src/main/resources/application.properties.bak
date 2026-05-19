@@ -1,0 +1,26 @@
+server.port=8081
+spring.application.name=spring-gateway
+spring.main.web-application-type=reactive
+
+# Enable Gateway
+spring.cloud.gateway.enabled=true
+spring.cloud.gateway.discovery.locator.enabled=true
+
+#Redis
+spring.redis.host=localhost
+spring.redis.port=6379
+
+spring.cloud.gateway.filter.add-request-header.enabled=true
+spring.cloud.compatibility-verifier.enabled=false
+
+management.tracing.enabled=true
+routes.path = classpath:gateway-routes.yml
+
+openendpoints = /auth/register,/auth/authenticate,/auth/validate,/auth/details,/auth/logout,/role/_create,/user/_authenticate
+logging.pattern.console=%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %mdc - %msg%n
+
+pf.mdms.host=http://localhost:8079/
+pf.mdms.uri=pf-mdms-service/resource/access/_search
+
+redis.token.prefix=user-service:token-userDtl:
+  

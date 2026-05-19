@@ -1,0 +1,47 @@
+{
+  "reports": [
+    {
+      "id": "reports1",
+      "title": "SAMPLE_REPORT",
+      "fallbackTitle": "Sample Report",
+      "filters": [
+        {
+          "title": "Date",
+          "component": "datePicker",
+          "type": "single"
+        },
+        {
+          "title": "Date",
+          "component": "datePicker",
+          "type": "range"
+        },
+        {
+          "title": "Date Preset",
+          "component": "datePreset",
+          "values": [
+            "TODAY",
+            "THIS_WEEK",
+            "THIS_MONTH",
+            "THIS_QUARTER",
+            "FROM_BEGINNING",
+            "FY"
+          ],
+          "fallbackTranslationValues": [
+            "Today",
+            "This Week",
+            "This Month",
+            "This Quarter",
+            "From Beginning",
+            "FY"
+          ]
+        }
+      ],
+      "apiKey": "sampleReport",
+      "globalSearch": true,
+      "columnToggling": true,
+      "allowExport": true,
+      "sortableColumns": true,
+      "removableSort": true
+    }
+  ]
+}

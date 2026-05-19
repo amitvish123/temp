@@ -1,0 +1,366 @@
+{
+  "info": {
+    "_postman_id": "f43f4b6c-aeac-4b38-b52a-d3d18471ee99",
+    "name": "EMPLOYEE",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48671535",
+    "_collection_link": "https://go.postman.co/collection/48671535-f43f4b6c-aeac-4b38-b52a-d3d18471ee99?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"requestInfo\": {\n        \"authToken\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\n        \"userInfo\": {\n            \"userDetails\": {\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\n                \"firstName\": \"PRINCIPAL\",\n                \"lastName\": \"TEST\",\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\n                \"phoneNo\": \"3683601601\",\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\n            },\n            \"selectedTenantId\": \"COLLEGE\",\n            \"selectedRoleIds\": [\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\n            ]\n        }\n    },\n    \"registrationDto\": [\n        {\n            \"firstName\": \"Test\",\n            // \"middleName\": \"Doe\",\n            \"lastName\": \"User\",\n            \"phoneNo\": \"7889455612\",\n            // \"altPhoneNo\": \"237-124-1110\",\n            \"emailId\": \"test.user1@gmail.com\",\n            \"username\": \"TestUser\",\n            \"password\": \"@Bstc123\",\n            \"gender\": \"M\",\n            \"address1\": \"Banglore\",\n            \"address2\": \"Tumkur\",\n            \"city\": \"Banglore\",\n            \"zip\": \"567432\",\n            \"state\": \"Karnataka\",\n            \"userStatusNote\": \"hello\"\n        }\n    ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8079/pf-user-service/employee/_createV1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8079",
+          "path": [
+            "pf-user-service",
+            "employee",
+            "_createV1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Bulk Creation RequestV1",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "requestInfo",
+              "value": "{\n    \"authToken\": \"6a201777-65a3-43df-8f32-6b514b22c7ef\",\n    \"userInfo\": {\n        \"userDetails\": {\n            \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\n            \"firstName\": \"PRINCIPAL\",\n            \"lastName\": \"TEST\",\n            \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\n            \"phoneNo\": \"3683601601\",\n            \"emailId\": \"test_cplx_hr_subordinate@example.com\"\n        },\n        \"selectedTenantId\": \"COLLEGE\",\n        \"selectedRoleIds\": [\n            \"UNIVERSITY.COLLEGE.PRINCIPAL\"\n        ]\n    }\n}",
+              "contentType": "application/json",
+              "type": "text"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": "/C:/Users/BSTC/Documents/Project/qpaper-sw/question-paper-contest/src/main/resources/Template_creating_UPSC_PF_USERS.xlsx"
+            },
+            {
+              "key": "actionType",
+              "value": "DELETE_AND_UPDATE",
+              "type": "text"
+            },
+            {
+              "key": "delete_test_users",
+              "value": "false",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8079/pf-user-service/employee/_bulkCreateV1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8079",
+          "path": [
+            "pf-user-service",
+            "employee",
+            "_bulkCreateV1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Bulk Creation RequestV2",
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {}
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "requestInfo",
+              "value": "{\n    \"authToken\": \"6a201777-65a3-43df-8f32-6b514b22c7ef\",\n    \"userInfo\": {\n        \"userDetails\": {\n            \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\n            \"firstName\": \"PRINCIPAL\",\n            \"lastName\": \"TEST\",\n            \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\n            \"phoneNo\": \"3683601601\",\n            \"emailId\": \"test_cplx_hr_subordinate@example.com\"\n        },\n        \"selectedTenantId\": \"COLLEGE\",\n        \"selectedRoleIds\": [\n            \"UNIVERSITY.COLLEGE.PRINCIPAL\"\n        ]\n    }\n}",
+              "contentType": "application/json",
+              "type": "text"
+            },
+            {
+              "key": "file",
+              "contentType": "",
+              "type": "file",
+              "src": "/D:/CENSUS/pf-user-service/src/main/resources/census_related/Template Enumerators Supervisors Emp Creation.xlsx"
+            },
+            {
+              "key": "actionType",
+              "value": "DELETE_AND_UPDATE",
+              "type": "text"
+            },
+            {
+              "key": "delete_test_users",
+              "value": "false",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8079/pf-user-service/employee/_bulkCreateV2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8079",
+          "path": [
+            "pf-user-service",
+            "employee",
+            "_bulkCreateV2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"requestInfo\": {\r\n        \"authToken\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"allotmentDto\": {\r\n        \"uuid\": \"6a201777-65a3-43df-8f32-6b514b22c7ef\",\r\n        \"userUuid\": \"9b5043ef-ba0c-4e49-8d73-85a369492da9\",\r\n        \"lgdCode\": \"215149\"\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8079/pf-user-service/employee/_update",
+          "host": [
+            "localhost"
+          ],
+          "port": "8079",
+          "path": [
+            "pf-user-service",
+            "employee",
+            "_update"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"emailId\": \"test.user@gmail.com\",\r\n    \"password\": \"@Bstc123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8079/pf-user-service/employee/_register",
+          "host": [
+            "localhost"
+          ],
+          "port": "8079",
+          "path": [
+            "pf-user-service",
+            "employee",
+            "_register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register Verify OTP Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"emailOtp\": \"1234\",\r\n    \"token\": \"3d4b4d14-4df3-4526-b62f-71703105c95d\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8079/pf-user-service/employee/_registerVerifyOtp",
+          "host": [
+            "localhost"
+          ],
+          "port": "8079",
+          "path": [
+            "pf-user-service",
+            "employee",
+            "_registerVerifyOtp"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"requestInfo\": {\r\n        \"authToken\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n        \"userInfo\": {\r\n            \"userDetails\": {\r\n                \"uuid\": \"d4755057-561b-4eea-af2b-e18c9818e138\",\r\n                \"firstName\": \"PRINCIPAL\",\r\n                \"lastName\": \"TEST\",\r\n                \"username\": \"TEST_UNIVERSITY_COLLEGE_PRINCIPAL\",\r\n                \"phoneNo\": \"3683601601\",\r\n                \"emailId\": \"test_cplx_hr_subordinate@example.com\"\r\n            },\r\n            \"selectedTenantId\": \"COLLEGE\",\r\n            \"selectedRoleIds\": [\r\n                \"UNIVERSITY.COLLEGE.PRINCIPAL\"\r\n            ]\r\n        }\r\n    },\r\n    \"searchDto\": {\r\n        // \"firstName\": \"PF_USER\",\r\n        // \"lastName\": \"Test\",\r\n        // \"phoneNo\": \"7894651323\",\r\n        // \"emailId\": \"test1@gmail.com\",\r\n        // \"phoneNo\": \"778-666-5541\",\r\n        \"lgdCode\": \"215149\"\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8079/pf-user-service/employee/_search",
+          "host": [
+            "localhost"
+          ],
+          "port": "8079",
+          "path": [
+            "pf-user-service",
+            "employee",
+            "_search"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get OTP",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"phoneNo\": \"7894561234\"\r\n    \r\n    \r\n\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8079/pf-user-service/employee/_activateUserGetOtp",
+          "host": [
+            "localhost"
+          ],
+          "port": "8079",
+          "path": [
+            "pf-user-service",
+            "employee",
+            "_activateUserGetOtp"
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'localhost:8079/pf-user-service/employee/_activateUserGetOtp' \\\r\n--header 'Content-Type: application/json' \\\r\n--data '{\r\n    \"phoneNo\": \"7894561234\"\r\n    \r\n    \r\n\r\n}'"
+      },
+      "response": []
+    },
+    {
+      "name": "Verify Otp Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJUT0tFTiIsImlhdCI6MTc2MDM1MjY1OSwiZXhwIjoxNzYwNDEyNjU5fQ.BWgABRIhn7FOHN2QMRz0XlDcjrAbvsKKFDfcubT7mD9qCA1qQjyC-i2wC0m0J8-GIzsKsBWMYi5Luk9AgqZzKA\",\r\n    \"otp\":\"1234\"\r\n\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8079/pf-user-service/employee/_activateUserVerifyOtp",
+          "host": [
+            "localhost"
+          ],
+          "port": "8079",
+          "path": [
+            "pf-user-service",
+            "employee",
+            "_activateUserVerifyOtp"
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'localhost:8079/pf-user-service/employee/_activateUserVerifyOtp' \\\r\n--header 'Content-Type: application/json' \\\r\n--data '{\r\n   \"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJUT0tFTiIsImlhdCI6MTc2MDM1MjY1OSwiZXhwIjoxNzYwNDEyNjU5fQ.BWgABRIhn7FOHN2QMRz0XlDcjrAbvsKKFDfcubT7mD9qCA1qQjyC-i2wC0m0J8-GIzsKsBWMYi5Luk9AgqZzKA\",\r\n    \"otp\":\"1234\"\r\n\r\n}'"
+      },
+      "response": []
+    },
+    {
+      "name": "Set Password Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJUT0tFTiIsImlhdCI6MTc2MDM1MjY1OSwiZXhwIjoxNzYwNDEyNjU5fQ.BWgABRIhn7FOHN2QMRz0XlDcjrAbvsKKFDfcubT7mD9qCA1qQjyC-i2wC0m0J8-GIzsKsBWMYi5Luk9AgqZzKA\",\r\n    \"confirmPassword\":\"abcdef\",\r\n    \"newPassword\":\"abcdef\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8079/pf-user-service/employee/_activateUserSetPassword",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8079",
+          "path": [
+            "pf-user-service",
+            "employee",
+            "_activateUserSetPassword"
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'http://localhost:8079/pf-user-service/employee/_activateUserSetPassword' \\\r\n--header 'Content-Type: application/json' \\\r\n--data '{\r\n    \"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJUT0tFTiIsImlhdCI6MTc2MDM1MjY1OSwiZXhwIjoxNzYwNDEyNjU5fQ.BWgABRIhn7FOHN2QMRz0XlDcjrAbvsKKFDfcubT7mD9qCA1qQjyC-i2wC0m0J8-GIzsKsBWMYi5Luk9AgqZzKA\",\r\n    \"confirmPassword\":\"abcdef\",\r\n    \"newPassword\":\"abcdef\"\r\n}'"
+      },
+      "response": []
+    }
+  ]
+}

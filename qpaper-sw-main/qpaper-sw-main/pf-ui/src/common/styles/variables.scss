@@ -1,0 +1,142 @@
+// src/styles/_variables.scss
+
+/* =======================================================================
+   1. CSS VARIABLES (RUNTIME / THEMING)
+   Used by PrimeReact overrides and Global styles.
+======================================================================= */
+:root {
+  // --- COLORS ---
+  --primary-color: #07739C;
+  // Light version for hover states/highlights
+  --primary-color-transparent:  #F5F5F5; //#F9FAFB; //#EDFAFF; //rgb(222, 246, 255) 
+  
+  --text-color: #334155;
+  --text-color-secondary: #64748b;
+  --surface-ground: #F9FAFB;
+  --surface-border: #e2e8f0;
+  --input-bg: #ffffff;
+
+  // --- LAYOUT ---
+  --header-height: 4rem;
+  --sidebar-width: 250px;
+  --sidebar-collapsed-width: 60px;
+
+  // --- ENTERPRISE TOKENS ---
+  --border-radius-lg: 8px; // Match PrimeReact panel radius
+  --enterprise-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  
+  // --- ANIMATION ---
+  --transition-duration: 0.3s;
+  --fast-transition: 0.15s;
+}
+
+/* =======================================================================
+   2. SCSS VARIABLES (BUILD TIME)
+   Used for breakpoints, math, and internal logic.
+======================================================================= */
+
+// Layout dimensions
+$header-height: 4rem;
+$sidebar-width: 250px;
+$sidebar-collapsed-width: 60px;
+
+// Spacing scale
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$spacing-xl: 2rem;
+$spacing-xxl: 3rem;
+
+// Border radius scale
+$border-radius-sm: 4px;
+$border-radius-md: 6px;
+$border-radius-lg: 8px;
+$border-radius-xl: 12px;
+
+// Font sizes
+$font-size-xs: 0.75rem;
+$font-size-sm: 0.875rem;
+$font-size-md: 1rem;
+$font-size-lg: 1.125rem;
+$font-size-xl: 1.25rem;
+$font-size-xxl: 1.5rem;
+$font-size-xxxl: 2rem;
+
+// Font weights
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Shadows
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+$shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+
+// Z-index scale
+$z-dropdown: 1000;
+$z-sticky: 1010;
+$z-fixed: 1020;
+$z-modal-backdrop: 1030;
+$z-modal: 1040;
+$z-popover: 1050;
+$z-tooltip: 1060;
+$z-toast: 9999;
+
+// Breakpoints
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;
+
+// Email specific variables
+$email-row-height: 60px;
+$attachment-icon-size: 16px;
+$priority-badge-size: 12px;
+
+/* =======================================================================
+   3. MIXINS
+======================================================================= */
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin truncate-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin card-shadow {
+  box-shadow: $shadow-md;
+  border: 1px solid var(--surface-border);
+}
+
+@mixin hover-lift {
+  transition: transform var(--fast-transition) ease, box-shadow var(--fast-transition) ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+@mixin focus-ring {
+  &:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "sampleReport": {
+    "queries": [
+      {
+        "module": "sample",
+        "request2QueryMap": "{\"fromDate\" : \":from_date\",\"toDate\" : \":to_date\"}",
+        "filter_group": "AND \"group\" IN (:group)",
+        "aggrQuery": "SELECT * FROM pf_sample_report"
+      }
+    ]
+  }
+}

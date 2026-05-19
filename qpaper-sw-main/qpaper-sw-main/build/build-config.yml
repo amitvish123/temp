@@ -1,0 +1,58 @@
+#
+# config:
+# -   name: < Name of the job, foo/bar would create job named bar inside folder foo >
+#     build:
+#     - work-dir: < Working directory of the app to be built >
+#       dockerfile: < Path to the dockerfile, optional, assumes dockerfile in working directory if not provided >
+#       image-name: < Docker image name  >
+# -
+# -
+config:
+  - name: "builds/qpaper-sw/pf-spring-gateway"
+    build:
+      - work-dir: "pf-spring-gateway"
+        image-name: "pf-spring-gateway"
+        dockerfile: "build/maven/Dockerfile"
+
+  - name: "builds/qpaper-sw/pf-mdms-service"
+    build:
+      - work-dir: "pf-mdms-service"
+        image-name: "pf-mdms-service"
+        dockerfile: "build/maven/Dockerfile"
+
+  - name: "builds/qpaper-sw/pf-report-service"
+    build:
+      - work-dir: "pf-reports-service"
+        image-name: "pf-reports-service"
+        dockerfile: "build/maven/Dockerfile"
+
+  - name: "builds/qpaper-sw/pf-user-service"
+    build:
+      - work-dir: "pf-user-service"
+        image-name: "pf-user-service"
+        dockerfile: "build/maven/Dockerfile-pdf"  
+
+  - name: "builds/qpaper-sw/pf-ui"
+    build:
+      - work-dir: "pf-ui"
+        image-name: "pf-ui"
+        dockerfile: "build/ui/Dockerfile"
+
+  - name: "builds/qpaper-sw/pf-ui-uat"
+    build:
+      - work-dir: "pf-ui"
+        image-name: "pf-ui"
+        dockerfile: "build/ui/Dockerfile-uat"        
+
+  - name: "builds/qpaper-sw/pf-filestore-service"
+    build:
+      - work-dir: "pf-filestore-service"
+        image-name: "pf-filestore-service"
+        dockerfile: "build/maven/Dockerfile"            
+
+  - name: "builds/qpaper-sw/question-paper-contest"
+    build:
+      - work-dir: "question-paper-contest"
+        image-name: "question-paper-contest"
+        dockerfile: "build/maven/Dockerfile"          
+  

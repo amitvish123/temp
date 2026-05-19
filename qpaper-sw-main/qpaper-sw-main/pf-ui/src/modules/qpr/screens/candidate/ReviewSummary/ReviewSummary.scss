@@ -1,0 +1,698 @@
+@use '@/common/styles/variables' as *;
+
+// --- LOCAL VARIABLES ---
+$table-border-color: #e2e8f0;
+$table-header-bg: #f8fafc;
+$hover-row-bg: rgba(7, 115, 156, 0.03);
+
+.summary-container {
+    width: 100%;
+    margin-bottom: 1.5rem;
+    padding: 2rem;
+    animation: fadeInUp 0.4s ease-out;
+
+    // ========================================================================
+    // 1. HEADER SECTION
+    // ========================================================================
+    .summary-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding: 0 0.5rem;
+
+        .header-left {
+            h2 {
+                margin: 0;
+                font-size: 1.5rem;
+                font-weight: 700;
+                color: #1e293b;
+                letter-spacing: -0.5px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+                color: #64748b;
+                margin-top: 0.25rem;
+                display: block;
+            }
+        }
+
+        .p-button {
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            background: rgba(7, 115, 156, 0.08);
+            border: 1px solid transparent;
+            padding: 0.5rem 1rem;
+
+            &:hover {
+                background: var(--primary-color);
+                color: #fff;
+            }
+        }
+    }
+
+    // ========================================================================
+    // 2. MODERN TABLE CARD (Wrapper)
+    // ========================================================================
+    .summary-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        border: 1px solid $table-border-color;
+        overflow: hidden;
+        padding: 0;
+    }
+
+    // ========================================================================
+    // 3. DATATABLE STYLING
+    // ========================================================================
+    .summary-table {
+
+        .p-datatable-table {
+            table-layout: fixed;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        // --- HEADER ---
+        .p-datatable-thead>tr>th {
+            background: $table-header-bg;
+            color: #475569;
+            font-size: 0.85rem;
+            letter-spacing: 0.8px;
+            font-weight: 700;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid $table-border-color;
+            border-top: none;
+
+            &.col-center {
+                text-align: center;
+                justify-content: center;
+            }
+
+            white-space: nowrap;
+
+            // Fixed widths for desktop layout
+            // 1: expander, 2: No., 3: Series, 4: Key, 5: Claim, 6: Explanation, 7-9: Ref 1-3, 10: Remove
+            &:first-child {
+                width: 50px;
+            }
+
+            &:nth-child(2) {
+                width: 55px;
+            }
+
+            &:nth-child(3) {
+                width: 70px;
+            }
+
+            &:nth-child(4) {
+                width: 60px;
+            }
+
+            &:nth-child(5) {
+                width: 65px;
+            }
+
+            &:nth-child(7),
+            &:nth-child(8),
+            &:nth-child(9) {
+                width: 14%;
+            }
+
+            &:nth-child(10) {
+                width: 80px;
+            }
+        }
+
+        // --- BODY ---
+        .p-datatable-tbody>tr {
+            background: #fff;
+            transition: background 0.15s;
+
+            >td {
+                padding: 0.25rem 1rem;
+                border-bottom: 1px solid $table-border-color;
+                color: #334155;
+                font-size: 0.9rem;
+                vertical-align: middle;
+            }
+
+            &:hover {
+                background-color: $hover-row-bg;
+            }
+
+            &:last-child>td {
+                border-bottom: none;
+            }
+
+            &.p-highlight {
+                background-color: #f8fafc; // Light gray match header
+                color: #334155;
+
+                .p-row-toggler-icon {
+                    color: var(--primary-color);
+                    transform: rotate(90deg);
+                }
+            }
+
+            &.p-datatable-row-expansion {
+                >td {
+                    padding: 0 !important; // Remove default padding
+                    border-bottom: 1px solid $table-border-color;
+                    background-color: #f8fafc; // Match background
+                }
+            }
+        }
+    }
+
+    // ========================================================================
+    // 4. SHARED COMPONENT STYLES
+    // ========================================================================
+
+    // Key/Claim Badges
+    .badge-box {
+        display: inline-block;
+        min-width: 32px;
+        padding: 0.25rem 0.5rem;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        line-height: 1;
+        text-align: center;
+    }
+
+    // Explanation Text
+    .truncate-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        .text-content {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+    }
+
+    // Proof/Attachment Summary Chip
+    .proof-summary-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.25rem 0.5rem;
+        background-color: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        color: #334155;
+        max-width: 100%;
+
+        .pi {
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+
+        .proof-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100px;
+        }
+
+        .proof-count {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 0.75rem;
+            background: rgba(7, 115, 156, 0.1);
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+    }
+
+    // ========================================================================
+    // 5. ACTION FOOTER
+    // ========================================================================
+    .action-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f8fafc;
+        padding: 1rem 1.5rem;
+        border-top: 1px solid $table-border-color;
+
+        .total-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            color: #64748b;
+
+            strong {
+                color: #1e293b;
+                font-size: 1.1rem;
+            }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 0.75rem;
+
+            .p-button {
+                border-radius: 6px;
+                font-weight: 600;
+                padding: 0.6rem 1.25rem;
+                font-size: 0.9rem;
+            }
+
+            .btn-cancel {
+                background: white;
+                color: #64748b;
+                border: 1px solid #cbd5e1;
+                box-shadow: none;
+
+                &:hover {
+                    background: #f1f5f9;
+                    color: #334155;
+                }
+            }
+
+            .btn-submit {
+                background: var(--primary-color);
+                border: none;
+                color: white;
+                box-shadow: 0 4px 10px rgba(7, 115, 156, 0.25);
+
+                &:hover {
+                    box-shadow: 0 6px 14px rgba(7, 115, 156, 0.35);
+                }
+            }
+        }
+    }
+}
+
+// Animation
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// ========================================================================
+// 7. EXPANDED ROW CONTENT
+// ========================================================================
+.expansion-content {
+    background: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 100%);
+    padding: 1.5rem 1.75rem 1.75rem 2.5rem;
+    border-top: 1px solid #e2e8f0;
+
+    .expansion-card {
+        background: #ffffff;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        padding: 1rem 1.25rem;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+
+        &+.expansion-card {
+            margin-top: 1rem;
+        }
+    }
+
+    .expansion-header {
+        font-size: 0.85rem;
+        letter-spacing: 0.6px;
+        color: #475569;
+        font-weight: 700;
+        margin: 0 0 0.5rem 0;
+    }
+
+    .explanation-text {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #334155;
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .no-ref-text {
+        font-size: 0.9rem;
+        color: #94a3b8;
+        font-style: italic;
+    }
+
+    .ref-card-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .ref-card {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0 0.75rem;
+        height: 2.75rem;
+        border-radius: 8px;
+        background-color: #f3f4f6;
+        border: 1px solid #e5e7eb;
+
+        .ref-card-index {
+            flex-shrink: 0;
+            width: 1.25rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .ref-card-line {
+            flex: 1;
+            font-size: 0.9rem;
+            color: #334155;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+        }
+
+        .ref-card-action {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ref-card-actions {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        }
+
+        .ref-card-view,
+        .ref-card-download {
+            border: none;
+            background: transparent;
+            width: 2.25rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #64748b;
+            transition: color 0.15s, background 0.15s;
+
+            i {
+                font-size: 0.75rem;
+            }
+
+            &:hover {
+                background: color-mix(in srgb, var(--primary-color) 6%, white);
+                color: var(--primary-color);
+            }
+
+            &:not(:last-child) {
+                border-right: 1px solid #e2e8f0;
+            }
+        }
+
+        .ref-card-placeholder {
+            display: inline-block;
+            width: 2rem;
+            height: 2rem;
+        }
+    }
+}
+
+.attachment-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    background: color-mix(in srgb, var(--primary-color) 8%, white);
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--primary-color) 18%, white);
+    overflow: hidden;
+
+    .btn-attachment {
+        margin: 0 !important;
+        border-radius: 0 !important;
+        border: none !important;
+        min-width: 26px !important;
+        width: 26px !important;
+        height: 26px !important;
+        color: var(--primary-color) !important;
+
+        .pi {
+            font-size: 0.75rem;
+        }
+
+        &:not(:last-child) {
+            border-right: 1px solid color-mix(in srgb, var(--primary-color) 12%, white) !important;
+        }
+
+        &:hover {
+            background: color-mix(in srgb, var(--primary-color) 14%, white) !important;
+            color: var(--primary-color) !important;
+        }
+    }
+}
+
+// --- REFERENCE CELL (In DataTable) ---
+.reference-cell {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+    min-width: 0;
+
+    .ref-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.3;
+        overflow: hidden;
+        min-width: 0;
+        font-size: 0.85rem;
+
+        .ref-source {
+            font-weight: 600;
+            color: #334155;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ref-details {
+            color: #64748b;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    .attachment-actions {
+        flex-shrink: 0;
+    }
+}
+
+// ========================================================================
+// 8. MOBILE DATAVIEW (Card Layout)
+// ========================================================================
+.mobile-dataview {
+    background: #f8fafc; // Keep the overall background slightly gray
+    width: 100%;
+
+    .p-dataview-content {
+        background: transparent;
+        padding-bottom: 1rem;
+        width: 100%;
+
+        // Target the PrimeReact generated grid wrapper
+        .p-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem; // Creates the distinct separation between cards
+            margin: 0; // Overrides PrimeFlex negative margins
+        }
+    }
+}
+
+.mobile-card {
+    background: #ffffff;
+    border: 1px solid $table-border-color; // Distinct border around the entire card
+    border-radius: 12px; // Rounded corners for a modern card look
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); // Subtle shadow to lift it off the background
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    overflow: hidden; // Ensures the header's background color respects the rounded corners
+
+    .mobile-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.41rem 1.25rem;
+        border-bottom: 1px solid $table-border-color;
+        background-color: #f8fafc; // Slightly darker header to separate from body
+        width: 100%;
+        box-sizing: border-box;
+
+        .q-no {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 1.05rem;
+        }
+
+        .p-button-danger {
+            width: 2.2rem;
+            height: 2.2rem;
+            padding: 0;
+        }
+    }
+
+    .mobile-card-body {
+        padding: 0;
+        width: 100%;
+        box-sizing: border-box;
+
+        .mobile-row {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 1.25rem;
+            border-bottom: 1px solid #f1f5f9;
+            width: 100%;
+            box-sizing: border-box;
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            .mobile-label {
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: #64748b;
+                letter-spacing: 0.5px;
+                flex-shrink: 0;
+            }
+
+            .mobile-value {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                text-align: right;
+                min-width: 0;
+
+                .badge-box {
+                    margin: 0;
+                }
+
+                .reference-cell {
+                    justify-content: flex-end;
+
+                    .ref-info {
+                        align-items: flex-end;
+                    }
+                }
+            }
+        }
+
+        .mobile-explanation-section {
+            background-color: #ffffff;
+            border-top: 1px solid $table-border-color;
+            width: 100%;
+
+            .explanation-toggle {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1rem 1.25rem;
+                cursor: pointer;
+                color: var(--primary-color);
+                font-weight: 600;
+                font-size: 0.9rem;
+                transition: background-color 0.2s;
+
+                &:hover {
+                    background-color: #f1f5f9;
+                }
+
+                i {
+                    font-size: 0.8rem;
+                }
+            }
+
+            .explanation-content {
+                font-size: 0.95rem;
+                line-height: 1.6;
+                color: #334155;
+                white-space: pre-wrap;
+                word-break: break-word;
+                border-top: 1px dashed #e2e8f0;
+                padding: 1rem 0 0 0;
+                margin: 0 1.25rem 1.25rem 1.25rem;
+            }
+        }
+    }
+}
+
+// Media query to handle the overall container padding on mobile
+@media (max-width: 1023px) {
+    .summary-container {
+        padding: 0.5rem;
+
+        .summary-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0;
+
+            .p-button {
+                width: 100%;
+            }
+        }
+
+        .summary-card {
+            border: none;
+        }
+
+        .action-bar {
+            flex-direction: column;
+            gap: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+
+            .buttons {
+                width: 100%;
+                display: flex;
+
+                .p-button {
+                    flex: 1;
+                    justify-content: center;
+                }
+            }
+        }
+    }
+}

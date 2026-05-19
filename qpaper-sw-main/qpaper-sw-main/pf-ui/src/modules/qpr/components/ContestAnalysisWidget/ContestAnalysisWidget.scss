@@ -1,0 +1,203 @@
+@use '@/common/styles/global' as *;
+@use "sass:color";
+
+.claim-analysis-widget {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0;
+
+    .claim-option-card {
+        background: white;
+        border: 1px solid var(--surface-border);
+        border-radius: 8px;
+        padding: 1rem 1.25rem;
+        transition: all 0.2s ease;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+
+        /* --- TOP CLAIM HIGHLIGHT --- */
+        &.top-claim {
+            border-color: #f59e0b;
+            background: linear-gradient(to bottom right, #ffffff, #fffbeb);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.08);
+
+            .card-header {
+                .claim-count {
+                    color: #d97706;
+                }
+
+                .option-identity .option-letter {
+                    opacity: 1;
+                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+                }
+            }
+        }
+
+        /* --- HEADER --- */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+
+            .option-identity {
+                display: flex;
+                align-items: center;
+
+                .option-letter {
+                    display: inline-flex; 
+                    align-items: center;
+                    justify-content: center;
+                    height: 32px;
+                    background-color: var(--primary-color);
+                    color: #fff;
+                    font-weight: 700;
+                    margin: 0 0.5rem;
+                    opacity: 0.5;
+                    transition: all 0.2s;
+                    width: 32px;
+                    border-radius: 50%;
+                    font-size: 1rem;
+
+                    // --- Smart Style for "None of these" (Option N) ---
+                    &.opt-N {
+                        width: auto;
+                        padding: 0 0.75rem; 
+                        border-radius: 16px;
+                        font-size: 0.8rem;
+                        white-space: nowrap;
+                    }
+                }
+            }
+
+            .claim-count {
+                font-size: 0.95rem;
+                color: var(--text-color-secondary);
+                font-weight: 600;
+                margin-left: 1rem;
+            }
+        }
+
+        /* --- GROUPS LIST (New Accordion Style) --- */
+        .groups-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            animation: fadeIn 0.3s ease;
+
+            .group-item-container {
+                display: flex;
+                flex-direction: column;
+                border-radius: 6px;
+                transition: all 0.2s;
+
+                /* Expanded State Styling */
+                &.expanded {
+                    background: #fff;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                    border: 1px solid var(--surface-border);
+
+                    .group-header-chip {
+                        background: transparent;
+                        border-bottom: 1px solid var(--surface-border);
+                        border-radius: 6px 6px 0 0;
+                        border: none; // remove default border
+                    }
+                }
+
+                .group-header-chip {
+                    background: #f8fafc;
+                    border: 1px solid var(--surface-border);
+                    border-radius: 6px;
+                    padding: 0.6rem 0.75rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    cursor: pointer;
+                    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+                    /* Text Styling */
+                    font-size: 0.85rem;
+                    color: var(--text-color);
+                    font-weight: 500;
+
+                    &:hover {
+                        border-color: var(--primary-color);
+                        background: #f0f9ff;
+                        color: var(--primary-color);
+
+                        .p-badge {
+                            background: var(--primary-color);
+                            color: #fff;
+                        }
+                    }
+
+                    .group-name {
+                        white-space: nowrap;
+                        overflow: hidden;
+                        padding-right: 1rem;
+                    }
+
+                    .p-badge {
+                        background: #e2e8f0;
+                        color: #475569;
+                        font-weight: 600;
+                        min-width: 1.5rem;
+                        height: 1.5rem;
+                        line-height: 1.5rem;
+                    }
+                }
+
+                .group-content-body {
+                    padding: 0rem 0.5rem 0.5rem 0.5rem;
+                    background-color: #ffffff;
+                    border-radius: 0 0 6px 6px;
+                    animation: slideDown 0.2s ease-out;
+                }
+            }
+        }
+
+        /* --- ACTIONS FOOTER --- */
+        .card-actions {
+            display: flex;
+            justify-content: flex-start;
+            padding-top: 0.25rem;
+
+            .p-button {
+                padding: 0;
+                font-weight: 600;
+                font-size: 0.85rem;
+                color: var(--primary-color);
+
+                &:hover .p-button-label {
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

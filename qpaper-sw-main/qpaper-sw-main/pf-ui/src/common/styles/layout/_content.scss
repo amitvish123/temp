@@ -1,0 +1,76 @@
+@use './variables' as *;
+
+/* -----------------------------------------------------------------
+   1. The Root Wrapper (Parent)
+   This is the master container. It locks the viewport height
+   and stacks the Header and Main Container vertically.
+----------------------------------------------------------------- */
+.layout-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;        /* Occupy full browser height */
+    overflow: hidden;     /* Prevent the body from scrolling */
+}
+
+
+/* -----------------------------------------------------------------
+   3. The Main Container (Body)
+   Fills the remaining space below the Topbar.
+----------------------------------------------------------------- */
+.layout-main-container {
+    display: flex;
+    flex-direction: column;
+    
+    /* Flex Magic: Take all remaining height */
+    flex: 1;              
+    
+    /* Crucial: Stop overflow escaping this container */
+    overflow: hidden;     
+    
+    background-color: #F9FAFB;
+    transition: margin-left $transitionDuration;
+
+    /* Removed: height: 100vh (Wrapper handles this now) */
+    /* Removed: margin-top/padding-top hacks */
+}
+
+/* -----------------------------------------------------------------
+   4. The Middle Wrapper 
+   Standard flex column to hold content + footer
+----------------------------------------------------------------- */
+.layout-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;        /* Prevents flex child overflow bugs */
+    position: relative; 
+}
+
+/* -----------------------------------------------------------------
+   5. The Content Wrapper
+   Just a pass-through flex container
+----------------------------------------------------------------- */
+.main-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    /* Removed: height: 100% (Let flex handle sizing) */
+}
+
+/* -----------------------------------------------------------------
+   6. The Scrollable Area
+   This is the ONLY element that scrolls.
+----------------------------------------------------------------- */
+.main-content {
+    flex: 1;
+    overflow-y: auto;     /* Vertical scroll only here */
+    overflow-x: hidden;
+    
+    /* Padding is safe here now */
+    // padding: 0 0 1rem 1rem; 
+    
+    background-color: #F9FAFB;
+    scroll-behavior: smooth; 
+}
+

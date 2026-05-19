@@ -1,0 +1,3 @@
+﻿Provider,Project,Subscription,Resource Type Name,Asset ID,IP Address,Asset Name,Host Name,Location,Primary Ownership,Provisioned On,Provisioned By,Order ID,Monitoring Tool Identifier,Associated IP for Monitoring
+"Offering 2	","UPSC-NGRP-PROD	","UPSC-NGRP-PROD	","Bastion VM	","2026032711834173	","10.212.172.230	","bel-prod-bas	","bel-prod-bas	","Hyderabad	","UPSC-NGRP-PROD	","27-03-2026 11:56:23	","nd.verma@nic.in	","200000365352	",,
+"Offering 2	","UPSC-NGRP-STG	","UPSC-NGRP-STG	","Bastion VM	","2026032711750249	","10.212.173.39	","BEL-bastion	","BEL-bastion	","Hyderabad	","UPSC-NGRP-STG	","27-03-2026 11:06:21	","nd.verma@nic.in	","200000365306	",,

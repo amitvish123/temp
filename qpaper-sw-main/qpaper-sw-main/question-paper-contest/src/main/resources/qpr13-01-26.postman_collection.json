@@ -1,0 +1,543 @@
+{
+	"info": {
+		"_postman_id": "4e5538ab-f607-486f-a04f-2029e37089a6",
+		"name": "Question Paper Contest API",
+		"description": "Complete API collection for Question Paper Contest Service",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48803498",
+		"_collection_link": "https://nikhilbel233-1648050.postman.co/workspace/Nikhil-Bel's-Workspace~236ef8d5-b090-44a1-83e7-c74c3009fac5/collection/48803498-4e5538ab-f607-486f-a04f-2029e37089a6?action=share&source=collection_link&creator=48803498"
+	},
+	"item": [
+		{
+			"name": "Admin APIs",
+			"item": [
+				{
+					"name": "Upload Key Answers",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"examName\": \"PSC\",\n  \"examYear\": 2024,\n  \"keyAnswers\": [\n    {\n      \"qnNo\": 1,\n      \"keyAnswer\": \"B\",\n      \"setANo\": 1,\n      \"setBNo\": 5,\n      \"setCNo\": 8,\n      \"setDNo\": 11\n    },\n    {\n      \"qnNo\": 2,\n      \"keyAnswer\": \"C\",\n      \"setANo\": 2,\n      \"setBNo\": 6,\n      \"setCNo\": 9,\n      \"setDNo\": 12\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/key-answers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"key-answers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Upload Questions",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"examName\": \"PSC\",\n  \"examYear\": 2024,\n  \"questions\": [\n    {\n      \"question\": \"What is the GDP growth rate?\",\n      \"setANo\": 1,\n      \"setBNo\": 5,\n      \"setCNo\": 8,\n      \"setDNo\": 11,\n      \"keyAnswer\": \"B\",\n      \"subject\": \"Economy\",\n      \"expertEmails\": [\n        \"rajesh.kumar@expert.in\",\n        \"priyanka.reddy@expert.in\"\n      ]\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/questions",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"questions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Questions",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/admin/questions/list",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"questions",
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Make Decision",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"masterQnId\": 1,\n  \"status\": \"APPROVED\",\n  \"finalAnswer\": \"C\",\n  \"remarks\": \"After reviewing expert opinions, changing answer to C\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/questions/1/decision",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"questions",
+								"1",
+								"decision"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Candidate APIs",
+			"item": [
+				{
+					"name": "profile",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJOSUMiLCJhdWQiOlsidXBzYy1xbi1jb250ZXN0LXBvcnRhbCJdLCJuYW1lIjoiUmFodWwgS3VtYXIiLCJlbWFpbCI6InJhaHVsLmt1bWFyQG5pYy5pbiIsInVybiI6IlVSTjoyMDI0VVBTQzEwMTAyMjM4IiwiZXhhbSI6IlVQU0MiLCJleGFtX3llYXIiOjIwMjQsImV4YW1fc3RhZ2UiOiJQUkVMSU1TIiwiaXNfcmVnaXN0ZXJlZCI6dHJ1ZSwiY29udGVzdF9lbGlnaWJsZSI6dHJ1ZSwiaWF0IjoxNzY4MDQyMDA0LCJleHAiOjE3NzA2MzQwMDQsImp0aSI6IjgyODI3ZGYxLWZkNjAtNGRkNC1iMWFlLTA1YWYwNjUwZmQ2NiJ9.IbSIR2cvTvHr7mvmROxxkqpxHug4e7fAs9dHKnfh80f8i-iopURGnwT39_hfOQ6n9GHW-oNTwTVz2oApziRMwShJ9m8Tcm1Gqpo-ZA3RJmKFa5VirbLfy0ai_FZfW2rknvk5K1soHG94xvES0XpSjYENBUMkAWmCudsXfGGFu7x8SS5fHzzbor0z4z-0BKnnPy8v9e4fKiNZu8z-3g998UoXOrNE7Nhh-877yjE2dW2k-EqP6TgNh-lSlBMPTBuZxu7vDid5N9mSnwR3EGbjB_pnOqGdbmVhOF-uqglLVmxieVCNgTdkArRNHNQvzNkhn68FBMCHG-jbExmJwXI_Xg",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{baseUrl}}/candidate/profile",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"candidate",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "jwt-key-answers",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJOSUMiLCJhdWQiOlsidXBzYy1xbi1jb250ZXN0LXBvcnRhbCJdLCJuYW1lIjoiUmFodWwgS3VtYXIiLCJlbWFpbCI6InJhaHVsLmt1bWFyQG5pYy5pbiIsInVybiI6IlVSTjoyMDI0VVBTQzEwMTAyMjM4IiwiZXhhbSI6IlVQU0MiLCJleGFtX3llYXIiOjIwMjQsImV4YW1fc3RhZ2UiOiJQUkVMSU1TIiwiaXNfcmVnaXN0ZXJlZCI6dHJ1ZSwiY29udGVzdF9lbGlnaWJsZSI6dHJ1ZSwiaWF0IjoxNzY4MDQyMDA0LCJleHAiOjE3NzA2MzQwMDQsImp0aSI6IjgyODI3ZGYxLWZkNjAtNGRkNC1iMWFlLTA1YWYwNjUwZmQ2NiJ9.IbSIR2cvTvHr7mvmROxxkqpxHug4e7fAs9dHKnfh80f8i-iopURGnwT39_hfOQ6n9GHW-oNTwTVz2oApziRMwShJ9m8Tcm1Gqpo-ZA3RJmKFa5VirbLfy0ai_FZfW2rknvk5K1soHG94xvES0XpSjYENBUMkAWmCudsXfGGFu7x8SS5fHzzbor0z4z-0BKnnPy8v9e4fKiNZu8z-3g998UoXOrNE7Nhh-877yjE2dW2k-EqP6TgNh-lSlBMPTBuZxu7vDid5N9mSnwR3EGbjB_pnOqGdbmVhOF-uqglLVmxieVCNgTdkArRNHNQvzNkhn68FBMCHG-jbExmJwXI_Xg"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"set\": \"B\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/candidate/key-answers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"candidate",
+								"key-answers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getdraft",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJOSUMiLCJhdWQiOlsidXBzYy1xbi1jb250ZXN0LXBvcnRhbCJdLCJuYW1lIjoiUmFodWwgS3VtYXIiLCJlbWFpbCI6InJhaHVsLmt1bWFyQG5pYy5pbiIsInVybiI6IlVSTjoyMDI0VVBTQzEwMTAyMjM4IiwiZXhhbSI6IlVQU0MiLCJleGFtX3llYXIiOjIwMjQsImV4YW1fc3RhZ2UiOiJQUkVMSU1TIiwiaXNfcmVnaXN0ZXJlZCI6dHJ1ZSwiY29udGVzdF9lbGlnaWJsZSI6dHJ1ZSwiaWF0IjoxNzY4MDQyMDA0LCJleHAiOjE3NzA2MzQwMDQsImp0aSI6IjgyODI3ZGYxLWZkNjAtNGRkNC1iMWFlLTA1YWYwNjUwZmQ2NiJ9.IbSIR2cvTvHr7mvmROxxkqpxHug4e7fAs9dHKnfh80f8i-iopURGnwT39_hfOQ6n9GHW-oNTwTVz2oApziRMwShJ9m8Tcm1Gqpo-ZA3RJmKFa5VirbLfy0ai_FZfW2rknvk5K1soHG94xvES0XpSjYENBUMkAWmCudsXfGGFu7x8SS5fHzzbor0z4z-0BKnnPy8v9e4fKiNZu8z-3g998UoXOrNE7Nhh-877yjE2dW2k-EqP6TgNh-lSlBMPTBuZxu7vDid5N9mSnwR3EGbjB_pnOqGdbmVhOF-uqglLVmxieVCNgTdkArRNHNQvzNkhn68FBMCHG-jbExmJwXI_Xg",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "// {\"candidateEmail\": \"vipin@example.com\",\r\n//     \"status\": \"DRAFT\"\r\n// }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/candidate/contests/list",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"candidate",
+								"contests",
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Draft Contest",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJOSUMiLCJhdWQiOlsidXBzYy1xbi1jb250ZXN0LXBvcnRhbCJdLCJuYW1lIjoiUmFodWwgS3VtYXIiLCJlbWFpbCI6InJhaHVsLmt1bWFyQG5pYy5pbiIsInVybiI6IlVSTjoyMDI0VVBTQzEwMTAyMjM4IiwiZXhhbSI6IlVQU0MiLCJleGFtX3llYXIiOjIwMjQsImV4YW1fc3RhZ2UiOiJQUkVMSU1TIiwiaXNfcmVnaXN0ZXJlZCI6dHJ1ZSwiY29udGVzdF9lbGlnaWJsZSI6dHJ1ZSwiaWF0IjoxNzY4MDQyMDA0LCJleHAiOjE3NzA2MzQwMDQsImp0aSI6IjgyODI3ZGYxLWZkNjAtNGRkNC1iMWFlLTA1YWYwNjUwZmQ2NiJ9.IbSIR2cvTvHr7mvmROxxkqpxHug4e7fAs9dHKnfh80f8i-iopURGnwT39_hfOQ6n9GHW-oNTwTVz2oApziRMwShJ9m8Tcm1Gqpo-ZA3RJmKFa5VirbLfy0ai_FZfW2rknvk5K1soHG94xvES0XpSjYENBUMkAWmCudsXfGGFu7x8SS5fHzzbor0z4z-0BKnnPy8v9e4fKiNZu8z-3g998UoXOrNE7Nhh-877yjE2dW2k-EqP6TgNh-lSlBMPTBuZxu7vDid5N9mSnwR3EGbjB_pnOqGdbmVhOF-uqglLVmxieVCNgTdkArRNHNQvzNkhn68FBMCHG-jbExmJwXI_Xg",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"set\": \"A\",\n  \"masterQnCode\": \"UPSC_2024_001\",\n  \"reason\": \"The key answer states B, but according to latest RBI report the answer should be C\",\n  \"candidateOption\": \"C\",\n  \"source\": \"RBI Annual Report 2024\",\n  \"author\": \"Reserve Bank of India\",\n  \"pageNum\":28,\n  \"files\": [\n    {\n      \"fileName\": \"Economics101\",\n      \"fileStoreId\": \"https://example.com/evidence.pdf\"\n    }\n  ]\n}\n"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/candidate/contests/draft",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"candidate",
+								"contests",
+								"draft"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Multiple Contests",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJOSUMiLCJhdWQiOlsidXBzYy1xbi1jb250ZXN0LXBvcnRhbCJdLCJuYW1lIjoiUmFodWwgS3VtYXIiLCJlbWFpbCI6InJhaHVsLmt1bWFyQG5pYy5pbiIsInVybiI6IlVSTjoyMDI0VVBTQzEwMTAyMjM4IiwiZXhhbSI6IlVQU0MiLCJleGFtX3llYXIiOjIwMjQsImV4YW1fc3RhZ2UiOiJQUkVMSU1TIiwiaXNfcmVnaXN0ZXJlZCI6dHJ1ZSwiY29udGVzdF9lbGlnaWJsZSI6dHJ1ZSwiaWF0IjoxNzY4MDQyMDA0LCJleHAiOjE3NzA2MzQwMDQsImp0aSI6IjgyODI3ZGYxLWZkNjAtNGRkNC1iMWFlLTA1YWYwNjUwZmQ2NiJ9.IbSIR2cvTvHr7mvmROxxkqpxHug4e7fAs9dHKnfh80f8i-iopURGnwT39_hfOQ6n9GHW-oNTwTVz2oApziRMwShJ9m8Tcm1Gqpo-ZA3RJmKFa5VirbLfy0ai_FZfW2rknvk5K1soHG94xvES0XpSjYENBUMkAWmCudsXfGGFu7x8SS5fHzzbor0z4z-0BKnnPy8v9e4fKiNZu8z-3g998UoXOrNE7Nhh-877yjE2dW2k-EqP6TgNh-lSlBMPTBuZxu7vDid5N9mSnwR3EGbjB_pnOqGdbmVhOF-uqglLVmxieVCNgTdkArRNHNQvzNkhn68FBMCHG-jbExmJwXI_Xg",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{ \"contests\": [\n      {\n       \n        \"id\": 1,\n        \"masterQnCode\": \"UPSC_2024_001\",\n        \"candidateName\": \"Rahul Kumar\",\n        \"candidateEmail\": \"rahul.kumar@nic.in\",\n        \"candidateOption\": \"C\",\n        \"reason\": \"The key answer states B, but according to latest RBI report the answer should be C\",\n        \"source\": \"RBI Annual Report 2024\",\n        \"author\": \"Reserve Bank of India\",\n        \"pageNum\": null,\n        \"isDraft\": true,\n        \"status\": \"DRAFT\",\n        \"createdAt\": \"2026-01-12T13:28:59.146586\",\n        \"submittedAt\": null,\n        \"files\": [\n            {\n                \"id\": 1,\n                \"fileName\": \"Economics101\",\n                \"fileStoreId\": \"https://example.com/evidence.pdf\",\n                \"fileSize\": null,\n                \"fileType\": null,\n                \"uploadedAt\": \"2026-01-12T13:28:59.15672\"\n            }\n        ]\n    }\n]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/candidate/contests/submit",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"candidate",
+								"contests",
+								"submit"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Expert APIs",
+			"item": [
+				{
+					"name": "getExpertqns",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"expertEmail\": \"rajesh.kumar@expert.in\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/expert/questions/list",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"expert",
+								"questions",
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getcontestdetails",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n     \"masterQnCode\": \"UPSC_2024_001\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/expert/contests/details",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"expert",
+								"contests",
+								"details"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "submitrequest",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"masterQnCode\": \"UPSC_2024_001\",\r\n      \"expertName\": \"Rajesh Kumar\",\r\n  \"expertEmail\": \"rajesh.kumar@expert.in\",\r\n    \"reviewText\": \"After careful analysis, I recommend changing the answer\",\r\n    \"recommendedOption\": \"C\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/expert/review/submit",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"expert",
+								"review",
+								"submit"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "pending questions",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"expertEmail\": \"rajesh.kumar@expert.in\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8085/qpaper-contest-service/expert/get-review-pending",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8085",
+							"path": [
+								"qpaper-contest-service",
+								"expert",
+								"get-review-pending"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "reviewed qns",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"expertEmail\": \"rajesh.kumar@expert.in\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8085/qpaper-contest-service/expert/get-review-submitted",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8085",
+							"path": [
+								"qpaper-contest-service",
+								"expert",
+								"get-review-submitted"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Approver APIs",
+			"item": [
+				{
+					"name": "Resolve",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"masterQnId\": 2,\n    \"status\": \"APPROVED\",\n    \"finalAnswer\": \"C\",\n    \"remarks\": \"After reviewing expert opinions and candidate contests, changing answer to C\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/approver/resolve",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"approver",
+								"resolve"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getContests",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/approver/contests/list",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"approver",
+								"contests",
+								"list"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080/api"
+		}
+	]
+}

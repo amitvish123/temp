@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
+
+    <!-- ===================================================== -->
+    <!-- UPSC Question Paper Contest System                   -->
+    <!-- MASTER CHANGELOG                                     -->
+    <!-- Database: PostgreSQL                                 -->
+    <!-- Execution Order Matters                              -->
+    <!-- ===================================================== -->
+
+    <!-- 1 Audit Infrastructure Must be run first -->
+    <include file="create_audit_tables.sql"
+             relativeToChangelogFile="true"/>
+
+    <!-- 2 Core UPSC Tables Must be run second-->
+    <include file="create_upsc_tables.sql"
+             relativeToChangelogFile="true"/>
+
+    <!-- 3 Functions Must exist before triggers (Must be run third) -->
+    <include file="create_functions.sql"
+             relativeToChangelogFile="true"/>
+
+    <!-- 4 Triggers Must be run last (Must be run forth)-->
+    <include file="create_triggers.sql"
+             relativeToChangelogFile="true"/>
+
+    <!-- 5 Post-deploy schema patches -->
+    <include file="alter_subjects_audit_subject_code.sql"
+             relativeToChangelogFile="true"/>
+    <include file="widen_contest_subject_columns.sql"
+             relativeToChangelogFile="true"/>
+    <include file="create_admin_to_subject.sql"
+             relativeToChangelogFile="true"/>
+<!--    <include file="drop_admin_to_exam.sql"-->
+<!--             relativeToChangelogFile="true"/>-->
+
+    <!-- 6 Add expertReviewStatus to exam_data and exam_data_audit -->
+    <include file="alter_exam_data_add_expert_review_status.sql"
+             relativeToChangelogFile="true"/>
+
+</databaseChangeLog>

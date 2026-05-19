@@ -1,0 +1,48 @@
+spring:
+  cloud:
+    gateway:
+      default-filters:
+        - name: CacheRequestBody
+          args:
+            bodyClass: java.lang.String
+        - RemoveRequestHeader=Origin
+      routes:
+        - id: pf-mdms-service
+          predicates:
+            - Path=/pf-mdms-service/role/**, /pf-mdms-service/modules/**, /pf-mdms-service/resource/**, /pf-mdms-service/tenant/**
+          uri: http://localhost:8072
+        - id: pf-user-service
+          predicates:
+            - Path=/pf-user-service/auth/**, /pf-user-service/user/**, /pf-user-service/employee/**, /pf-user-service/captcha/**
+          uri: http://localhost:8079
+        - id: pf-dashboard-service
+          predicates:
+            - Path=/pf-dashboard-service/**
+          uri: http://localhost:8074
+        - id: pf-demo-service
+          predicates: Path=/demo/**
+          uri: http://localhost:8083
+        - id: pf-sample-service
+          predicates: Path=/sample/**
+          uri: http://localhost:8089
+          filters:
+            - name: RequestRateLimiter
+              args:
+                key-resolver: "#{@apiKeyResolver}"
+                redis-rate-limiter.replenishRate: 2
+                redis-rate-limiter.burstCapacity: 3
+        - id: pf-auth-service
+          predicates: Path=/auth/**
+          uri: http://localhost:8080
+        - id: pf-localization-service
+          predicates: Path=/pf-localization-service/**
+          uri: http://localhost:8075
+        - id: pf-filestore-service
+          predicates: Path=/pf-filestore-service/**
+          uri: http://localhost:8076
+        - id: qpaper-contest-service
+          predicates: Path=/qpaper-contest-service/**
+          uri: http://localhost:8085
+        - id: pf-reports-service
+          predicates: Path=/pf-reports-service/**
+          uri: http://localhost:8070

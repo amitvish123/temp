@@ -1,0 +1,19 @@
+// Fix for PrimeReact Toast and Dialog components to prevent sidebar clipping
+// Ensure these components are rendered at the body level with proper z-index.
+// Toast must sit above all dialogs/modals so error/success messages are visible.
+
+.p-toast {
+  z-index: 1000000 !important;
+  position: fixed !important;
+}
+
+.p-confirm-dialog {
+  z-index: 9999 !important;
+}
+
+// Ensure toast is not affected by parent overflow
+.p-toast-top-right {
+  top: 20px;
+  right: 20px;
+}
+

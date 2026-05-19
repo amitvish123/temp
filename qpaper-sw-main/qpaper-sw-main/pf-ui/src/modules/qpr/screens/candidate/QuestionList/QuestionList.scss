@@ -1,0 +1,274 @@
+@use '@/common/styles/variables' as *;
+
+.dashboard-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #f8fafc;
+    overflow: hidden;
+
+    // --- 1. SMART HEADER ---
+    .smart-header {
+        flex-shrink: 0;
+        background: #fff;
+        border-bottom: 1px solid #e2e8f0;
+        z-index: 10;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1.5rem;
+        gap: 1rem;
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        // DESKTOP LAYOUT (Horizontal Row)
+        .header-info-bar {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            gap: 1.5rem;
+
+            .info-item {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+
+                .label {
+                    font-size: 0.7rem;
+                    color: #64748b;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                }
+
+                .value {
+                    font-size: 0.9rem;
+                    font-weight: 700;
+                    color: #334155;
+                    white-space: nowrap;
+                }
+
+                .text-primary {
+                    color: var(--primary-color);
+                }
+
+                .series-tag {
+                    height: 20px;
+                    font-size: 0.75rem;
+                }
+            }
+
+            .divider {
+                width: 1px;
+                height: 30px;
+                background: #cbd5e1;
+            }
+        }
+
+        // --- MOBILE LAYOUT (Stacked Rows) ---
+        @media (max-width: 768px) {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 0.5rem;
+            gap: 0.5rem;
+
+            .header-info-bar {
+                display: grid;
+                // Create a 2-column grid
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem; // Slightly more gap for clarity
+                padding: 0.75rem;
+
+                // Hide the vertical dividers
+                .divider {
+                    display: none;
+                }
+
+                // --- ITEM PLACEMENT LOGIC ---
+                // DOM Order: 1=Exam, 2=Div, 3=Subject, 4=Div, 5=Series, 6=Div, 7=Total
+
+                // 1. Exam: Span full width
+                .info-item:nth-child(1) {
+                    grid-column: 1 / -1;
+                    border-bottom: 1px dashed #e2e8f0; // Visual separator
+                    padding-bottom: 0.5rem;
+                }
+
+                // 2. Subject: Span full width
+                .info-item:nth-child(3) {
+                    grid-column: 1 / -1;
+                    border-bottom: 1px dashed #e2e8f0; // Visual separator
+                    padding-bottom: 0.5rem;
+                }
+
+                // 3. Series & Total: They naturally share the next row (1 col each)
+                // We just align them nicely
+                .info-item:nth-child(5),
+                .info-item:nth-child(7) {
+                    flex-direction: row;
+                    justify-content: flex-start;
+                    align-items: center;
+                    gap: 1rem;
+
+                    .label {
+                        margin-bottom: 0;
+                        margin-right: 0.5rem;
+                    }
+                }
+
+                // General Mobile Tweaks for Items
+                .info-item {
+
+                    // For the full-width items, keep label/value stacked usually looks better
+                    // but we ensure text wraps if super long
+                    .value {
+                        white-space: normal; // Allow text wrapping
+                        line-height: 1.3;
+                    }
+                }
+            }
+        }
+    }
+
+    // --- 2. SCROLL AREA ---
+    .column-scroll-area {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1rem;
+        background: #f1f5f9;
+
+        @media (max-width: 768px) {
+            padding: 0.5rem;
+        }
+    }
+
+    // --- 3. MASONRY COLUMNS (Dynamic Rows, Max 10 Cols) ---
+    .masonry-columns {
+        columns: 10 140px;
+        column-gap: 0;
+        border-top: 1px solid #cbd5e1;
+        border-left: 1px solid #cbd5e1;
+        width: 100%;
+
+        @media (max-width: 768px) {
+            columns: 4 110px;
+        }
+    }
+
+    // --- 4. MATRIX CARD (Excel Row) ---
+    .matrix-card {
+        break-inside: avoid;
+        display: flex;
+        align-items: stretch;
+        background: #fff;
+        cursor: pointer;
+        border-right: 1px solid #cbd5e1;
+        border-bottom: 1px solid #cbd5e1;
+        height: 44px;
+        margin: 0;
+        transition: background-color 0.1s;
+
+        &:hover {
+            background-color: #e0f2fe;
+            z-index: 1;
+            outline: 1px solid var(--primary-color);
+            outline-offset: -1px;
+
+            .q-side {
+                background-color: #cbd5e1;
+            }
+        }
+
+        .q-side {
+            width: 45%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            border-right: 1px solid #cbd5e1;
+
+            .num {
+                font-family: 'Segoe UI', sans-serif;
+                font-size: 0.9rem;
+                color: #64748b;
+                font-weight: 600;
+            }
+        }
+
+        .a-side {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: monospace;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0f172a;
+        }
+
+        &.is-contested {
+            background: #fffbeb;
+
+            .q-side {
+                background: #fcd34d;
+                border-right-color: #d97706;
+
+                .num {
+                    color: #78350f;
+                }
+            }
+
+            .a-side {
+                color: #b45309;
+            }
+        }
+
+        @media (max-width: 768px) {
+            height: 34px;
+
+            .q-side {
+                width: 40%;
+
+                .num {
+                    font-size: 0.8rem;
+                }
+            }
+
+            .a-side {
+                font-size: 0.9rem;
+            }
+        }
+    }
+
+    // --- 5. FAB ---
+    .mobile-cart-fab {
+        position: absolute;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #1e293b;
+        color: #fff;
+        padding: 0.75rem 1.5rem;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        z-index: 100;
+        white-space: nowrap;
+        cursor: pointer;
+
+        .count-badge {
+            background: #ef4444;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 8px;
+            font-size: 0.75rem;
+        }
+    }
+}

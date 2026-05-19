@@ -1,0 +1,517 @@
+@use '@/common/styles/variables' as *;
+@use "sass:color";
+
+.dashboard-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: #f8fafc;
+    padding: 0.5rem;
+    gap: 0.75rem;
+
+    &.dashboard-container--embedded {
+        background-color: transparent;
+        padding: 0;
+    }
+
+    // --- HEADER ---
+    .dashboard-header {
+        flex-shrink: 0;
+        padding: 1rem 0.25rem;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: center;
+        background: #fff;
+        z-index: 10;
+        min-height: 72px;
+
+        .header-left-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+
+            .btn-back {
+                height: 2rem;
+                color: #64748b;
+                border-radius: 8px;
+                padding: 0;
+
+                &:hover {
+                    background: #f1f5f9;
+                    color: #0f172a;
+                }
+            }
+
+            .page-title-card {
+                display: flex;
+                flex-direction: column;
+
+                .title-value {
+                    margin: 0;
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                    color: var(--primary-color);
+                    line-height: 1.2;
+                }
+            }
+        }
+    }
+
+    // --- UPLOAD BAR (Restored) ---
+    .upload-bar {
+        flex-shrink: 0;
+
+        .upload-card {
+            display: flex;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0.75rem 1.25rem;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+            .upload-info {
+                .upload-title {
+                    font-size: 0.9rem;
+                    font-weight: 700;
+                    color: #0f172a;
+                }
+
+                .upload-sub {
+                    font-size: 0.75rem;
+                    color: #64748b;
+                    margin-top: 2px;
+                }
+            }
+
+            .upload-actions {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+
+                .upload-file-chip {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    padding: 0.25rem 0.5rem 0.25rem 0.75rem;
+                    border-radius: 999px;
+                    background: #eef2ff;
+                    border: 1px solid #e0e7ff;
+                    color: #1e293b;
+
+                    .file-name {
+                        font-size: 0.8rem;
+                        font-weight: 600;
+                    }
+
+                    .btn-remove-file {
+                        width: 20px;
+                        height: 20px;
+                        border-radius: 50%;
+                        padding: 0;
+                        background: #fff;
+                        border: 1px solid #c7d2fe;
+                        color: #ef4444;
+                    }
+                }
+
+                .btn-upload {
+                    height: 36px;
+                    padding: 0 1rem;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    background: var(--primary-color);
+                    border: 1px solid var(--primary-color);
+
+                    &:disabled {
+                        opacity: 0.7;
+                        cursor: default;
+                    }
+                }
+            }
+        }
+    }
+
+    // --- TABLE ---
+    .table-card {
+        background: #fff;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        flex: 1;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+
+        // Toolbar attached to table
+        .table-header-toolbar {
+            padding: 0.75rem 1.25rem;
+            border-bottom: 1px solid #e5e7eb;
+            background: #fafbfc;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            .table-title {
+                font-size: 1rem;
+                font-weight: 700;
+                color: #334155;
+                margin: 0;
+            }
+
+            .custom-search {
+                i {
+                    color: #94a3b8;
+                    left: 0.75rem;
+                }
+
+                .p-inputtext {
+                    width: 300px;
+                    border-radius: 6px;
+                    font-size: 0.9rem;
+                    padding: 0.6rem 0.6rem 0.6rem 2.5rem;
+                    border-color: #cbd5e1;
+
+                    &:focus {
+                        border-color: var(--primary-color);
+                        box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color), white 90%);
+                    }
+                }
+            }
+        }
+
+        .p-datatable.clean-datatable {
+            flex: 1;
+            min-height: 0;
+
+            display: flex;
+            flex-direction: column;
+
+            .p-datatable-wrapper {
+                flex: 1;
+                overflow-y: auto;
+            }
+
+            // Compact paginator (matching admin dashboard)
+            .p-paginator {
+                flex-shrink: 0;
+                padding: 0.4rem 0.5rem;
+                font-size: 0.85rem;
+
+                .p-paginator-first,
+                .p-paginator-prev,
+                .p-paginator-next,
+                .p-paginator-last,
+                .p-paginator-page {
+                    min-width: 2rem;
+                    width: 2rem;
+                    height: 2rem;
+                    margin: 0 0.1rem;
+                    font-size: 0.85rem;
+                    padding: 0;
+                }
+
+                .p-paginator-page.p-highlight {
+                    min-width: 2rem;
+                    width: 2rem;
+                    height: 2rem;
+                    font-size: 0.85rem;
+                }
+
+                .p-dropdown {
+                    height: 2rem;
+                    align-items: center;
+
+                    .p-dropdown-label {
+                        padding: 0.25rem 0.5rem;
+                        font-size: 0.85rem;
+                        line-height: 1.5rem;
+                    }
+
+                    .p-dropdown-trigger {
+                        width: 2rem;
+                    }
+                }
+            }
+
+            // Header Styles
+            .p-datatable-thead>tr>th {
+                background: #f8fafc;
+                color: #475569;
+                font-size: 0.9rem;
+                font-weight: 700;
+                letter-spacing: 0.025em;
+                padding: 0.75rem 1rem;
+                border: none;
+                border-bottom: 2px solid #dcdee1;
+                white-space: nowrap;
+                text-align: left;
+
+                &.col-center {
+                    text-align: center;
+                }
+
+                // Center ID, Year, and Exam Date columns
+                &:first-child,
+                &:nth-child(4),
+                &:nth-child(5) {
+                    text-align: center;
+
+                    .p-column-header-content {
+                        justify-content: center;
+                    }
+                }
+
+                // Left align other columns (Exam Name, Identifier, Assign Admin)
+                &:nth-child(2),
+                &:nth-child(3),
+                &:nth-child(6) {
+                    text-align: left;
+
+                    .p-column-header-content {
+                        justify-content: flex-start;
+                    }
+                }
+            }
+
+            .p-datatable-tbody>tr {
+                transition: background 0.15s ease;
+
+                >td {
+                    padding: 0.65rem 1rem;
+                    font-size: 0.875rem;
+                    line-height: 1.4;
+                    color: #334155;
+                    vertical-align: middle;
+                    border: none;
+                    border-bottom: 1px solid #e5e7eb;
+
+                    &.col-center {
+                        text-align: center;
+                    }
+
+                    &.col-secondary {
+                        color: #64748b;
+                    }
+
+                    // Center ID, Year, and Exam Date columns
+                    &:first-child,
+                    &:nth-child(4),
+                    &:nth-child(5) {
+                        text-align: center;
+                    }
+                }
+
+                // Alternate Rows
+                &:nth-child(even) {
+                    background: #f9fafb;
+                }
+
+                &:nth-child(odd) {
+                    background: #ffffff;
+                }
+
+                // Hover Effect
+                &:hover {
+                    background: #f0f9ff !important;
+
+                    >td {
+                        background: #f0f9ff !important;
+                    }
+                }
+            }
+
+            // --- ASSIGN ADMIN CELL ---
+            .assign-cell-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                min-height: 40px;
+
+                .dropdown-wrapper {
+                    flex: 1;
+                }
+
+                .admin-dropdown {
+                    width: 100%;
+                    height: 38px;
+                    align-items: center;
+                    border-radius: 6px;
+
+                    .p-inputtext {
+                        font-size: 0.9rem;
+                        padding: 8px 10px;
+
+                        &:enabled:hover {
+                            border-color: var(--primary-color);
+                        }
+                    }
+
+
+                    &.p-disabled {
+                        opacity: 0.8;
+                        background: #f8fafc;
+                    }
+                }
+
+                // THE CONFIRM BUTTON STYLE
+                .btn-confirm-assignment {
+                    width: 38px;
+                    height: 38px;
+                    flex-shrink: 0;
+                    background: #22c55e; // Green
+                    border: 1px solid #16a34a;
+                    color: white;
+                    padding: 0;
+                    border-radius: 6px;
+                    transition: all 0.2s;
+
+                    &:hover:not(:disabled) {
+                        background: #15803d;
+                        border-color: #15803d;
+                        box-shadow: 0 2px 4px rgba(22, 163, 74, 0.3);
+                    }
+
+                    &:disabled {
+                        background: #e2e8f0;
+                        border-color: #cbd5e1;
+                        color: #94a3b8;
+                        opacity: 0.6;
+                        cursor: not-allowed;
+                    }
+
+                    .p-button-icon {
+                        font-weight: 700;
+                    }
+                }
+
+                // THE DELETE BUTTON STYLE
+                .btn-delete-assignment {
+                    width: 38px;
+                    height: 38px;
+                    flex-shrink: 0;
+                    background: #ef4444; // Red
+                    border: 1px solid #dc2626;
+                    color: white;
+                    padding: 0;
+                    border-radius: 6px;
+                    transition: all 0.2s;
+
+                    &:hover:not(:disabled) {
+                        background: #dc2626;
+                        border-color: #b91c1c;
+                        box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+                    }
+
+                    &:disabled {
+                        background: #e2e8f0;
+                        border-color: #cbd5e1;
+                        color: #94a3b8;
+                        opacity: 0.6;
+                        cursor: not-allowed;
+                    }
+
+                    .p-button-icon {
+                        font-weight: 700;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.upload-confirm-dialog {
+    .p-dialog-header {
+        border-bottom: 1px solid #e2e8f0;
+        background: #f8fafc;
+        padding: 1rem 1.25rem;
+
+        .p-dialog-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+    }
+
+    .dialog-body-content {
+        padding: 0.5rem 0;
+
+        .confirm-message {
+            font-size: 1rem;
+            color: #334155;
+            margin-bottom: 1rem;
+        }
+
+        .confirm-notes {
+            background: #fff7ed; // Light orange/yellow background for notes
+            border: 1px solid #ffedd5;
+            border-radius: 6px;
+            padding: 0.75rem 1rem;
+
+            ul {
+                margin: 0;
+                padding-left: 1.25rem;
+                color: #9a3412;
+                font-size: 0.9rem;
+
+                li {
+                    margin-bottom: 0.25rem;
+
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+            }
+        }
+    }
+
+    .upload-dialog-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        padding-top: 0.5rem;
+
+        .btn-cancel {
+            color: #64748b;
+            font-weight: 600;
+
+            &:hover {
+                color: #0f172a;
+                background: #f1f5f9;
+            }
+        }
+
+        .btn-upload-confirm {
+            background: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            font-weight: 600;
+
+            &:hover {
+                background: color-mix(in srgb, var(--primary-color), black 10%);
+            }
+        }
+    }
+}
+
+// Common User Dropdown Styling
+.user-dropdown-item {
+    display: flex;
+    flex-direction: column;
+    padding: 2px 0;
+
+    .user-name {
+        font-weight: 500; // Semi-bold for the name
+        font-size: 0.85rem;
+        line-height: 1.2;
+    }
+
+    .user-email {
+        font-size: 0.8rem;
+        margin-top: 2px;
+    }
+}

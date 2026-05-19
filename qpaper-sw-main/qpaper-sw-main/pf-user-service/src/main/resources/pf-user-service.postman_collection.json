@@ -1,0 +1,529 @@
+{
+	"info": {
+		"_postman_id": "ab2f3dc3-5a07-4d2b-99c4-eced69ac91ff",
+		"name": "pf-user-service-collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "26768466"
+	},
+	"item": [
+		{
+			"name": "user/create",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"firstName\": \"User\",\r\n    \"middleName\": \"Doe\",\r\n    \"lastName\": \"YR\",\r\n    \"phoneNo\": \"1196-133-750\",\r\n    \"altPhoneNo\": \"237-124-1110\",\r\n    \"emailId\": \"user@example.com\",\r\n    \"username\": \"user\",\r\n    \"password\": \"@Bstc123\",\r\n    \"gender\": \"M\",\r\n    \"address1\": \"Banglore\",\r\n    \"address2\": \"Tumkur\",\r\n    \"city\": \"Banglore\",\r\n    \"zip\": \"567432\",\r\n    \"state\": \"Karnataka\",\r\n    \"userStatusNote\": \"hello\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/user/_create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"user",
+						"_create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "user/update",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"token\": \"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0aGVqdXlyMiIsImlhdCI6MTcxOTI4NjQ0MiwiZXhwIjoxNzE5MzQ2NDQyfQ.bZDWIb-eDbhgvta_dRGYJ0oFdXdG13xlat1GE786QOkli-rCLZZohdmXTxJ4Cwx4TyP4FFd7t-ITe30NzUWJdA\",\r\n    \"userDetails\": {\r\n        \"uuid\": \"6b3ae53b-39c0-4a38-a264-adcb0623581c\",\r\n        \"firstName\": \"Theju\",\r\n        \"middleName\": \"YR\",\r\n        \"lastName\": \"Smith\",\r\n        \"phoneNo\": \"1156-231-758\",\r\n        \"altPhoneNo\": \"237-124-1110\",\r\n        \"emailId\": \"thejuyr2@example.com\",\r\n        \"username\": \"thejuyr2\",\r\n        \"password\": \"$2a$10$lggHC7gt2zdR/bch09VHseBWJr4AEBsJkBXKhOzPjJWGpym5kdGUa\",\r\n        \"failedAttempts\": 0,\r\n        \"auditDetails\": {\r\n            \"createdBy\": \" \",\r\n            \"lastModifiedBy\": \" \",\r\n            \"createdTime\": 1719215638555,\r\n            \"lastModifiedTime\": 1719215638555\r\n        },\r\n        \"isDeleted\": false,\r\n        \"user2OrgMap\": [\r\n            {\r\n                \"uuid\": \"99eb9587-52fd-4688-a639-68b7c11f73ba\",\r\n                \"organisation\": {\r\n                    \"uuid\": \"ba53533c-13d6-4240-bbf9-ab5700e6b8df\",\r\n                    \"name\": \"PF_ORG\",\r\n                    \"description\": \"test\",\r\n                    \"auditDetails\": {\r\n                        \"createdBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                        \"lastModifiedBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                        \"createdTime\": 1719202034140,\r\n                        \"lastModifiedTime\": 1719202034140\r\n                    }\r\n                }\r\n            }\r\n        ],\r\n        \"user2RoleMap\": [\r\n            {\r\n                \"uuid\": \"8e505968-d307-4535-a834-942062c2c6dd\",\r\n                \"role\": {\r\n                    \"uuid\": \"a7a520cd-96cc-45d2-8cc8-737f114fc697\",\r\n                    \"name\": \"PF_USER\",\r\n                    \"description\": \"Platform Default User\",\r\n                    \"path\": \"pf_org.pf_user\",\r\n                    \"type\": \"USER\",\r\n                    \"parentRole\": {\r\n                        \"uuid\": \"1febe8c3-eb7a-45c6-a263-664d1e803d78\",\r\n                        \"name\": \"PF_ORG\",\r\n                        \"description\": \"Platform Default Org\",\r\n                        \"path\": \"pf_org\",\r\n                        \"type\": \"ORG\",\r\n                        \"auditDetails\": {\r\n                            \"createdBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                            \"lastModifiedBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                            \"createdTime\": 1719202033804,\r\n                            \"lastModifiedTime\": 1719202033804\r\n                        }\r\n                    },\r\n                    \"auditDetails\": {\r\n                        \"createdBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                        \"lastModifiedBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                        \"createdTime\": 1719202034375,\r\n                        \"lastModifiedTime\": 1719202034375\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"uuid\": \"b7356344-2cc8-40a0-b081-cd63396ca8e3\",\r\n                \"role\": {\r\n                    \"uuid\": \"2f01f928-9f0d-4a4d-817a-77f70e438e22\",\r\n                    \"name\": \"DRIVER\",\r\n                    \"description\": \"Driver\",\r\n                    \"path\": \"citizens.driver\",\r\n                    \"type\": \"USER\",\r\n                    \"parentRole\": {\r\n                        \"uuid\": \"149b0884-c9f9-48e5-9a03-7d97384ed090\",\r\n                        \"name\": \"CITIZENS\",\r\n                        \"description\": \"Citizens\",\r\n                        \"path\": \"citizens\",\r\n                        \"type\": \"ORG\",\r\n                        \"auditDetails\": {\r\n                            \"createdBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                            \"lastModifiedBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                            \"createdTime\": 1719202040074,\r\n                            \"lastModifiedTime\": 1719202040074\r\n                        }\r\n                    },\r\n                    \"auditDetails\": {\r\n                        \"createdBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                        \"lastModifiedBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                        \"createdTime\": 1719202040093,\r\n                        \"lastModifiedTime\": 1719202040093\r\n                    }\r\n                }\r\n            }\r\n        ],\r\n        \"gender\": \"M\",\r\n        \"address1\": \"Tumkur\",\r\n        \"address2\": \"Tumkur\",\r\n        \"city\": \"Banglore\",\r\n        \"zip\": \"567432\",\r\n        \"userStatusNote\": \"hello\"\r\n    },\r\n    \"selectedOrg\": {\r\n        \"uuid\": \"ba53533c-13d6-4240-bbf9-ab5700e6b8df\",\r\n        \"name\": \"PF_ORG\",\r\n        \"description\": \"test\",\r\n        \"auditDetails\": {\r\n            \"createdBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n            \"lastModifiedBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n            \"createdTime\": 1719202034140,\r\n            \"lastModifiedTime\": 1719202034140\r\n        }\r\n    },\r\n    \"selectedRoleDetails\": [\r\n        {\r\n            \"uuid\": \"a7a520cd-96cc-45d2-8cc8-737f114fc697\",\r\n            \"name\": \"PF_USER\",\r\n            \"description\": \"Platform Default User\",\r\n            \"path\": \"pf_org.pf_user\",\r\n            \"type\": \"USER\",\r\n            \"parentRole\": {\r\n                \"uuid\": \"1febe8c3-eb7a-45c6-a263-664d1e803d78\",\r\n                \"name\": \"PF_ORG\",\r\n                \"description\": \"Platform Default Org\",\r\n                \"path\": \"pf_org\",\r\n                \"type\": \"ORG\",\r\n                \"auditDetails\": {\r\n                    \"createdBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                    \"lastModifiedBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                    \"createdTime\": 1719202033804,\r\n                    \"lastModifiedTime\": 1719202033804\r\n                }\r\n            },\r\n            \"auditDetails\": {\r\n                \"createdBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                \"lastModifiedBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                \"createdTime\": 1719202034375,\r\n                \"lastModifiedTime\": 1719202034375\r\n            }\r\n        },\r\n        {\r\n                    \"uuid\": \"2f01f928-9f0d-4a4d-817a-77f70e438e22\",\r\n                    \"name\": \"DRIVER\",\r\n                    \"description\": \"Driver\",\r\n                    \"path\": \"citizens.driver\",\r\n                    \"type\": \"USER\",\r\n                    \"parentRole\": {\r\n                        \"uuid\": \"149b0884-c9f9-48e5-9a03-7d97384ed090\",\r\n                        \"name\": \"CITIZENS\",\r\n                        \"description\": \"Citizens\",\r\n                        \"path\": \"citizens\",\r\n                        \"type\": \"ORG\",\r\n                        \"auditDetails\": {\r\n                            \"createdBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                            \"lastModifiedBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                            \"createdTime\": 1719202040074,\r\n                            \"lastModifiedTime\": 1719202040074\r\n                        }\r\n                    },\r\n                    \"auditDetails\": {\r\n                        \"createdBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                        \"lastModifiedBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                        \"createdTime\": 1719202040093,\r\n                        \"lastModifiedTime\": 1719202040093\r\n                    }\r\n                }\r\n    ],\r\n    \"selectedOrgDetails\": [\r\n        {\r\n            \"uuid\": \"ba53533c-13d6-4240-bbf9-ab5700e6b8df\",\r\n            \"name\": \"PF_ORG\",\r\n            \"description\": \"test\",\r\n            \"auditDetails\": {\r\n                \"createdBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                \"lastModifiedBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                \"createdTime\": 1719202034140,\r\n                \"lastModifiedTime\": 1719202034140\r\n            }\r\n        },\r\n        {\r\n            \"uuid\": \"34331611-7e7b-45ba-a47c-f783b8efb003\",\r\n            \"name\": \"CITIZENS\",\r\n            \"description\": \"test\",\r\n            \"auditDetails\": {\r\n                \"createdBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                \"lastModifiedBy\": \"ebdfd603-d031-4150-bffb-4e595866071b\",\r\n                \"createdTime\": 1719202040078,\r\n                \"lastModifiedTime\": 1719202040078\r\n            }\r\n        }\r\n    ],\r\n    \"message\": \"User authenticated successfully\",\r\n    \"messageCode\": \"AUTHENTICATION_SUCCESSFUL\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/user/_update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"user",
+						"_update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "user/delete",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"requestInfo\": {\r\n           \"user-uuid\" : \"47dc281c-7172-46ab-9cf6-f111093192b2\",\r\n           \"org-uuid\": \"47dc281c-7172-46ab-9cf6-f111093192b2\",\r\n           \"authToken\": \"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJUT0tFTiIsImlhdCI6MTcxOTI5NjU1MSwiZXhwIjoxNzE5MzU2NTUxfQ.VMAYytuZDkFyw6Jn5W2oY-4Mvd1g83N-bwC4Qsk5p_EOvJwHSqh_Jfz4nVJJyxUI-FedhefNjPkhHPxPK3uChA\"        \r\n     },\r\n     \"userDto\": {  \r\n                \"user_uuid\": \"47dc281c-7172-46ab-9cf6-f111093192b2\",\r\n                \"firstName\": \"User\",\r\n                \"middleName\": \"Doe\",\r\n                \"lastName\": \"YR\",\r\n                \"phoneNo\": \"1196-133-750\",\r\n                \"altPhoneNo\": \"237-124-1110\",\r\n                \"emailId\": \"user@example.com\",\r\n                \"username\": \"user\",\r\n                \"password\": \"@Bstc123\",\r\n                \"gender\": \"M\",\r\n                \"address1\": \"Banglore\",\r\n                \"address2\": \"Tumkur\",\r\n                \"city\": \"Banglore\",\r\n                \"zip\": \"567432\",\r\n                \"state\": \"Karnataka\",\r\n                \"userStatusNote\": \"hello\"\r\n        }   \r\n}\r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/user/_delete",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"user",
+						"_delete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "user/_search",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"uuid\": \"6b3ae53b-39c0-4a38-a264-adcb0623581c\",\r\n    \"altPhoneNo\": \"237-124-1110\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/user/_search",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"user",
+						"_search"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "user/register/_create",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"firstName\": \"User\",\r\n    \"middleName\": \"Doe\",\r\n    \"lastName\": \"YR\",\r\n    \"phoneNo\": \"0196-133-750\",\r\n    \"altPhoneNo\": \"237-124-1110\",\r\n    \"emailId\": \"user2@example.com\",\r\n    \"username\": \"user2\",\r\n    \"password\": \"@Bstc123\",\r\n    \"gender\": \"M\",\r\n    \"address1\": \"Banglore\",\r\n    \"address2\": \"Tumkur\",\r\n    \"city\": \"Banglore\",\r\n    \"zip\": \"567432\",\r\n    \"state\": \"Karnataka\",\r\n    \"userStatusNote\": \"hello\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/user/registration/_create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"user",
+						"registration",
+						"_create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "user/register/_verifyOtp",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"mobileOtp\": \"1234\",\r\n    \"emailOtp\": \"1234\",\r\n    \"token\": \"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ1c2VyMiIsImlhdCI6MTcxOTMwNTk1NywiZXhwIjoxNzE5MzY1OTU3fQ.TGq_p5BdM2yEO0KJ3ZXnKYhmj5rJvXYj20U5ORzptuSP3n0vhSPL5mu1OqpgYnwZ_pn79arlKUObUf3krUQMyQ\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/user/registration/_verifyOtp",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"user",
+						"registration",
+						"_verifyOtp"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "auth/_validateToken",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"Token\": \"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ1c2VyMiIsImlhdCI6MTcxOTMwNTk1NywiZXhwIjoxNzE5MzY1OTU3fQ.TGq_p5BdM2yEO0KJ3ZXnKYhmj5rJvXYj20U5ORzptuSP3n0vhSPL5mu1OqpgYnwZ_pn79arlKUObUf3krUQMyQ\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/auth/_validateToken",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"auth",
+						"_validateToken"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "auth/_authenticate",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n        \"username\": \"thejuyr2\",\r\n        \"password\": \"@Bstc123\",\r\n        \"selectedOrgName\": \"CITIZENS\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/auth/_authenticate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"auth",
+						"_authenticate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "auth/common/_getotp",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"phoneNo\": \"1156-231-758\",\r\n    \"emailId\": \"thejuyr2@example.com\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/auth/common/_getOtp",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"auth",
+						"common",
+						"_getOtp"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "auth/common/_verifyOtp",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"mobileOtp\": \"1234\",\r\n    \"emailOtp\": \"1234\",\r\n    \"token\": \"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJUT0tFTiIsImlhdCI6MTcxOTMwODM5MSwiZXhwIjoxNzE5MzY4MzkxfQ.rF_P5J0tCXZMwtEvXqqG8NU5_0A8Re0XIYSjjWcXw6IWUlu9jRc1WpivqO1h8x7Qyc7VKkxsj9i_TNZtepa16Q\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/auth/common/_verifyOtp",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"auth",
+						"common",
+						"_verifyOtp"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "auth/2FA/_authenticate",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n        \"username\": \"thejuyr2\",\r\n        \"password\": \"@Bstc123\",\r\n        \"selectedOrgName\": \"CITIZENS\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/auth/2FA/_authenticate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"auth",
+						"2FA",
+						"_authenticate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "auth/2FA/_verifyOtp",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"mobileOtp\": \"1234\",\r\n    \"emailOtp\": \"1234\",\r\n    \"token\": \"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0aGVqdXlyMiIsImlhdCI6MTcxOTMwODY0NCwiZXhwIjoxNzE5MzY4NjQ0fQ.GBNwFYeULIq0HIJ_zD33-9Xp1TQJs-tCp3CXeev774OtsXQb6N6HDUYwmu_PN-PvaBemLCnHguJhMctjDeNKpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/auth/2FA/_verifyOtp",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"auth",
+						"2FA",
+						"_verifyOtp"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "auth/_logout",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n        \"user-uuid\" : \"6b3ae53b-39c0-4a38-a264-adcb0623581c\",\r\n        \"org-uuid\": \"47dc281c-7172-46ab-9cf6-f111093192b2\",\r\n        \"authToken\": \"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJUT0tFTiIsImlhdCI6MTcxOTI5NjU1MSwiZXhwIjoxNzE5MzU2NTUxfQ.VMAYytuZDkFyw6Jn5W2oY-4Mvd1g83N-bwC4Qsk5p_EOvJwHSqh_Jfz4nVJJyxUI-FedhefNjPkhHPxPK3uChA\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/auth/_logout",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"auth",
+						"_logout"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "auth/_selectOrg",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"token\":\"\",\r\n    \"orgUuid\":\"\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/auth/_selectOrg",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"auth",
+						"_selectOrg"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "auth/resendOtp",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n     \"Token\": \"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJUT0tFTiIsImlhdCI6MTcxOTU0NzkwNSwiZXhwIjoxNzE5NjA3OTA1fQ.mP30AQXyxLpe_U7Zhu_AKKWN7OvfgIjSzvYEkd0B-oC4G-YMe-UZRiLZVO3UMwufZc4-XCFQ1zC7AyFLs86zQQ\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/auth/common/_resendOtp",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"auth",
+						"common",
+						"_resendOtp"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ForgetPassword/getOtp",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"phoneNo\": \"1156-231-758\",\r\n    \"emailId\": \"thejuyr2@example.com\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/user/_getOtp/_password",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"user",
+						"_getOtp",
+						"_password"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "forgetPassword/verify",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJUT0tFTiIsImlhdCI6MTcxOTU1OTc5NSwiZXhwIjoxNzE5NjE5Nzk1fQ.57GlfPj1QhqCDIg7yTXRI93oi6oUV7GY04e7G8MaB665wLvQLOYgUKPK2bvZhgZ58ESQ-WtToyMHTq2bLAJK8A\",\r\n    \"otp\":\"1234\",\r\n    \"password\": \"Theju@25\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pf-user-service/user/_verifyOtp/_updatePassword",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pf-user-service",
+						"user",
+						"_verifyOtp",
+						"_updatePassword"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

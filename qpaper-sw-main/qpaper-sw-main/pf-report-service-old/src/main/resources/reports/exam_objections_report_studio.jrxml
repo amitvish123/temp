@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5 using JasperReports Library version 6.21.5 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+			  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+			  xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+			  name="exam_objections_report"
+			  pageWidth="842"
+			  pageHeight="595"
+			  orientation="Landscape"
+			  whenNoDataType="AllSectionsNoDetail"
+			  columnWidth="802"
+			  leftMargin="20"
+			  rightMargin="20"
+			  topMargin="20"
+			  bottomMargin="20"
+			  uuid="aed564a1-7911-45ec-8390-0db7f6508828">
+
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+
+	<!-- Parameters -->
+	<parameter name="START_DATE" class="java.sql.Timestamp">
+		<defaultValueExpression><![CDATA[new java.sql.Timestamp(System.currentTimeMillis() - 30L * 24 * 60 * 60 * 1000)]]></defaultValueExpression>
+	</parameter>
+	<parameter name="END_DATE" class="java.sql.Timestamp">
+		<defaultValueExpression><![CDATA[new java.sql.Timestamp(System.currentTimeMillis())]]></defaultValueExpression>
+	</parameter>
+	<parameter name="EXAM_NAME" class="java.lang.String">
+		<defaultValueExpression><![CDATA[null]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBJECT" class="java.lang.String">
+		<defaultValueExpression><![CDATA[null]]></defaultValueExpression>
+	</parameter>
+
+	<!-- Fields - mapped to ExamObjection entity properties -->
+	<field name="id" class="java.lang.Integer"/>
+	<field name="candidateEmail" class="java.lang.String"/>
+	<field name="candidateName" class="java.lang.String"/>
+	<field name="candidateOption" class="java.lang.String"/>
+	<field name="candidatePhNum" class="java.lang.String"/>
+	<field name="candidateRollNum" class="java.lang.String"/>
+	<field name="candidateUrn" class="java.lang.String"/>
+	<field name="createdAt" class="java.sql.Timestamp"/>
+	<field name="examDate" class="java.sql.Timestamp"/>
+	<field name="examIdentifier" class="java.lang.String"/>
+	<field name="examName" class="java.lang.String"/>
+	<field name="examYear" class="java.lang.Integer"/>
+	<field name="keyAnswer" class="java.lang.String"/>
+	<field name="masterQnCode" class="java.lang.String"/>
+	<field name="qnNum" class="java.lang.Integer"/>
+	<field name="reason" class="java.lang.String"/>
+	<field name="resolvedAt" class="java.sql.Timestamp"/>
+	<field name="set" class="java.lang.String"/>
+	<field name="subject" class="java.lang.String"/>
+	<field name="submittedAt" class="java.sql.Timestamp"/>
+
+	<!-- Sort Fields -->
+	<sortField name="qnNum"/>
+	<sortField name="createdAt"/>
+
+	<!-- Variables -->
+	<variable name="TOTAL_OBJECTIONS" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{id}]]></variableExpression>
+	</variable>
+	<variable name="QN_GROUP_COUNT" class="java.lang.Integer" resetType="Group" resetGroup="QuestionGroup" calculation="Count">
+		<variableExpression><![CDATA[$F{id}]]></variableExpression>
+	</variable>
+	<variable name="CURRENT_ROW_IN_GROUP" class="java.lang.Integer" resetType="Group" resetGroup="QuestionGroup" calculation="Count">
+		<variableExpression><![CDATA[1]]></variableExpression>
+	</variable>
+
+	<!-- Group by Question Number with optimized page break settings -->
+	<group name="QuestionGroup" minHeightToStartNewPage="120">
+		<groupExpression><![CDATA[$F{qnNum}]]></groupExpression>
+		<groupHeader>
+			<band height="30" splitType="Prevent">
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement mode="Opaque" x="0" y="5" width="602" height="20" backcolor="#E0E0E0" uuid="1421012f-dd63-4d17-a191-ac9bf4f16b3b"/>
+					<box>
+						<pen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="11" isBold="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<!--					<textFieldExpression><![CDATA["Question Number: " + $F{qnNum} +-->
+					<!--                        " | Master Code: " + ($F{masterQnCode} != null ? $F{masterQnCode} : "N/A") +-->
+					<!--                        " | Key Answer: " + ($F{keyAnswer} != null ? $F{keyAnswer} : "N/A")-->
+					<!--               ]]></textFieldExpression>-->
+					<textFieldExpression><![CDATA["Question Number: " + $F{qnNum}
+                        +
+                        " | Key Answer: " + ($F{keyAnswer} != null ? $F{keyAnswer} : "N/A")
+               ]]></textFieldExpression>
+				</textField>
+				<textField evaluationTime="Group" evaluationGroup="QuestionGroup">
+					<reportElement mode="Opaque" x="602" y="5" width="200" height="20" backcolor="#E0E0E0" uuid="b1c2d3e4-f5a6-7b89-0cde-fedcba987654"/>
+					<box>
+						<pen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="11" isBold="true"/>
+						<paragraph rightIndent="5"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Total Objections: " + $V{QN_GROUP_COUNT}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="0">
+			</band>
+		</groupFooter>
+	</group>
+
+	<!-- Title Band -->
+	<title>
+		<band height="80">
+			<textField evaluationTime="Report">
+				<reportElement x="0" y="10" width="802" height="30"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[
+        ($P{EXAM_NAME} != null ? $P{EXAM_NAME} : "Exam") +
+        " Contest Report - " +
+        ($F{examYear} != null ? $F{examYear}.toString() : "")
+    ]]></textFieldExpression>
+			</textField>
+
+			<textField>
+				<reportElement x="0" y="45" width="400" height="15" uuid="67266e63-67a8-480e-bd8b-dff296a3b350"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Exam: " + ($P{EXAM_NAME} != null ? $P{EXAM_NAME} : "All")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="60" width="400" height="15" uuid="95ef5b40-4f4a-4748-b0b2-3dfdc8fb67fd"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Subject: " + ($P{SUBJECT} != null ? $P{SUBJECT} : "All")]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd-MM-yyyy HH:mm">
+				<reportElement x="602" y="45" width="200" height="15" uuid="f92722eb-3da4-429f-8a1a-1c2328b74f89"/>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Generated: " + new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="402" y="60" width="400" height="15" uuid="200f56f7-0b38-4acd-9b47-d75843859655"/>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Period: " +
+                    new java.text.SimpleDateFormat("dd-MM-yyyy").format($P{START_DATE}) +
+                    " to " +
+                    new java.text.SimpleDateFormat("dd-MM-yyyy").format($P{END_DATE})]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+
+	<!-- Column Header -->
+	<columnHeader>
+		<band height="40">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="100" height="40" backcolor="#4A90E2" uuid="efc1a746-78bd-463d-a833-42f1ca949869">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="roll-num-001"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Roll Number]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="100" y="0" width="200" height="40" backcolor="#4A90E2" uuid="babc1c81-1ed8-4ec2-958f-b8369bb728e1">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="name-002"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Candidate Name]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="300" y="0" width="100" height="40" backcolor="#4A90E2" uuid="4d8fcbe3-a6b8-40cf-996a-d4a5cd46a89a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="option-003"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Candidate Option]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="400" y="0" width="100" height="40" backcolor="#4A90E2" uuid="1c79f9cc-dd81-4238-9bfa-16f45dd6d668">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="submitted-006"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Submitted At]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="500" y="0" width="302" height="40" backcolor="#4A90E2" uuid="b29dabe7-b92a-44f8-aafc-234085e839e5">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="set-007"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Set]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+
+	<!-- Detail Band - MODIFIED: Added spacing at the bottom (height changed from 90 to 105, added 15px spacing) -->
+	<detail>
+		<band height="105" splitType="Stretch">
+			<!-- First Row: Candidate Details -->
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="100" height="30" uuid="86290034-c8b6-480a-9af1-35e3fe57ed25">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="roll-num-001"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{candidateRollNum}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="100" y="0" width="200" height="30" uuid="e0ad1143-cb61-4b80-a704-1c7916bab9e5">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="name-002"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="9"/>
+					<paragraph leftIndent="5" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{candidateName}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="300" y="0" width="100" height="30" uuid="dc657ac6-8a01-47ba-abd4-4d8a48aeb533">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="option-003"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{candidateOption}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" pattern="dd-MM-yyyy HH:mm" isBlankWhenNull="true">
+				<reportElement x="400" y="0" width="100" height="30" uuid="1d544022-0416-4a71-bf6e-e99249f5bf28">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="submitted-006"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{submittedAt}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="500" y="0" width="302" height="30" uuid="8c106d40-b960-421e-9864-d4df20b35109">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="set-007"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{set}]]></textFieldExpression>
+			</textField>
+
+			<!-- Second Row: Contest Remarks with label and content in one box -->
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="0" y="30" width="802" height="60" uuid="742d4da9-479a-4048-864f-9540357d0b40">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="reason-004"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
+					<font size="9"/>
+					<paragraph leftIndent="5" rightIndent="5" spacingBefore="3" spacingAfter="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA["<b>Contest Remarks:</b><br/>" + ($F{reason} != null ? $F{reason} : "")]]></textFieldExpression>
+			</textField>
+
+			<!-- CHANGE #1: Added conditional spacing element (15px blank space) -->
+			<!-- Only shows spacing when NOT the last record in the question group -->
+			<!-- Compares current row number with total count to determine if it's the last row -->
+			<line>
+				<reportElement x="0" y="90" width="802" height="1" forecolor="#FFFFFF" uuid="a1b2c3d4-e5f6-7890-abcd-1234567890ab">
+					<printWhenExpression><![CDATA[$V{CURRENT_ROW_IN_GROUP} < $V{QN_GROUP_COUNT}]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.0" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+		</band>
+	</detail>
+
+	<!-- Page Footer -->
+	<pageFooter>
+		<band height="30">
+			<textField>
+				<reportElement x="0" y="10" width="400" height="20" uuid="57afd524-3f9f-4580-a5fb-a113778c55ad"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Total Objections: " + $V{TOTAL_OBJECTIONS}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="602" y="10" width="150" height="20" uuid="ad36b732-d0e2-4337-ba4e-b333b52701d5"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER} + " of"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="752" y="10" width="50" height="20" uuid="854d5e01-c5e8-40ab-81d1-9ebc5bd34233"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+
+	<!-- No Data Band -->
+	<noData>
+		<band height="150">
+			<staticText>
+				<reportElement x="0" y="50" width="802" height="50" uuid="70ab8216-147d-480e-aa67-09475dcf6fb2"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[No Data Available
+
+No objections found for the selected criteria.]]></text>
+			</staticText>
+		</band>
+	</noData>
+
+</jasperReport>

@@ -1,0 +1,344 @@
+@use "sass:color";
+
+.decision-form-card {
+    background: white;
+    border: 1px solid #e2e8f0; // Explicitly added to cover Expert's @extend .section-card
+    border-radius: 8px; // Explicitly added
+    padding: 1.5rem; // Explicitly added
+    margin-bottom: 0;
+    border-top: 4px solid var(--primary-color);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    flex-grow: 1; // Fill remaining height
+
+    // --- Header ---
+    .form-header {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        border-bottom: 1px solid #f1f5f9;
+        padding-bottom: 1rem;
+        display: flex; // Added from Approver to support icons if present
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    // --- Current Key Display ---
+    .current-key-display {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: transparent;
+        border: none;
+        padding: 0 0 0.5rem 0;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px dashed #e2e8f0;
+
+        .label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .key-badge {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    }
+
+    // --- General Field Wrappers ---
+    .field {
+        margin-bottom: 1.5rem;
+
+        // Animations for conditional fields (Change Key)
+        &.fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .field-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between; // Pushes counter to the right
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-color);
+
+            /* Character Counter Styles */
+            .char-counter {
+                font-size: 0.75rem;
+                color: #94a3b8; // Slate-400
+                font-weight: 500;
+                transition: color 0.2s;
+
+                &.limit-reached {
+                    color: #ef4444; // Red-500
+                }
+            }
+        }
+    }
+
+    .mt-large {
+        margin-top: 1.5rem;
+    }
+
+    // --- Select Button (Decision) ---
+    .action-select-button {
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap; // Allow wrap on small screens
+
+        .p-button {
+            flex: 1;
+            font-weight: 600;
+            margin: 0 2px; // Gap between buttons
+            border-radius: 6px !important; // Rounded pills
+            border: 1px solid #d1d5db !important;
+
+            &.p-highlight {
+                background: var(--primary-color);
+                border-color: var(--primary-color);
+            }
+        }
+    }
+
+    // --- Dropdown (New Key) ---
+    .new-key-dropdown {
+        width: 100%;
+        border-radius: 6px;
+    }
+
+    // --- Textarea ---
+    .custom-textarea {
+        width: 100%;
+        border-radius: 6px;
+        transition: border-color 0.2s, box-shadow 0.2s;
+
+        // Hover State
+        &:enabled:hover {
+            border-color: var(--primary-color) !important;
+        }
+
+        // Focus State
+        &:enabled:focus {
+            border-color: var(--primary-color) !important;
+            box-shadow: none !important; // Removes default shadow/ring
+        }
+    }
+
+    // --- File Upload ---
+    .custom-file-upload {
+
+        .upload-drop-zone {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.6rem 0.875rem;
+            background: #f8fafc;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+
+            &:hover {
+                background: #f0f9ff;
+                border-color: var(--primary-color);
+
+                .drop-zone-icon,
+                .drop-zone-primary {
+                    color: var(--primary-color);
+                }
+            }
+
+            &.is-uploading {
+                cursor: default;
+                opacity: 0.7;
+            }
+
+            .drop-zone-icon {
+                font-size: 1.1rem;
+                color: #94a3b8;
+                transition: color 0.2s;
+                flex-shrink: 0;
+            }
+
+            .drop-zone-text {
+                display: flex;
+                flex-direction: column;
+                gap: 0.1rem;
+            }
+
+            .drop-zone-primary {
+                font-size: 0.8rem;
+                font-weight: 600;
+                color: #475569;
+                transition: color 0.2s;
+            }
+
+            .drop-zone-secondary {
+                font-size: 0.7rem;
+                color: #94a3b8;
+            }
+        }
+
+        // List of selected files
+        .selected-files-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+
+            .selected-file-item {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0.5rem 0.75rem;
+                background: var(--surface-0);
+                border: 1px solid var(--surface-border);
+                border-left: 3px solid var(--primary-color);
+                border-radius: 4px;
+
+                .file-info {
+                    display: flex;
+                    align-items: center;
+                    overflow: hidden;
+
+                    .file-name {
+                        font-size: 0.85rem;
+                        color: var(--text-color);
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        max-width: 180px;
+                    }
+                }
+
+                // --- Unified Actions Group ---
+                .file-actions {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0;
+                    background: color-mix(in srgb, var(--primary-color) 8%, white);
+                    border-radius: 8px;
+                    border: 1px solid color-mix(in srgb, var(--primary-color) 18%, white);
+                    overflow: hidden;
+
+                    // This targets BOTH the AttachmentButton components and the standalone Remove Button
+                    .p-button {
+                        width: 26px !important;
+                        min-width: 26px !important;
+                        height: 26px !important;
+                        margin: 0 !important;
+                        border-radius: 0 !important;
+
+                        .pi {
+                            font-size: 0.75rem;
+                        }
+
+                        &:hover {
+                            background: color-mix(in srgb, var(--primary-color) 14%, white) !important;
+                        }
+
+                        // Specific override for the delete button icon
+                        &.btn-remove-file {
+                            color: var(--red-500) !important;
+
+                            &:hover {
+                                background: color-mix(in srgb, var(--red-500) 10%, white) !important;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // --- Checkbox & Terms (Expert Only) ---
+    .checkbox-field {
+        margin-top: 1.5rem;
+
+        .terms-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background-color: var(--surface-50);
+            border: 1px solid var(--surface-border);
+            border-radius: 6px;
+            transition: background-color 0.2s, border-color 0.2s;
+
+            // Highlight the whole box when checked
+            &:has(.p-checkbox-checked) {
+                background-color: #f0f9ff; // Light blue tint
+                border-color: var(--primary-color);
+            }
+        }
+
+        .custom-checkbox {
+            margin-top: 2px; // Align box with the first line of text
+        }
+
+        .terms-label {
+            font-size: 0.875rem;
+            color: var(--text-color);
+            line-height: 1.4;
+            cursor: pointer;
+        }
+    }
+
+    // --- Footer & Submit Button ---
+    .form-footer {
+        margin-top: 1.5rem;
+        border-top: 1px solid #f1f5f9;
+        padding-top: 0.5rem;
+    }
+
+    .btn-publish {
+        margin-top: 1.5rem;
+        width: 100%;
+        padding: 0.9rem; // Unified padding
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: 0.5px;
+        background: var(--primary-color);
+        border: none;
+        box-shadow: 0 4px 14px rgba(7, 115, 156, 0.3); // Glow effect
+        transition: transform 0.2s, box-shadow 0.2s;
+
+        &:hover {
+            background: color.adjust(#07739c, $lightness: -5%);
+            box-shadow: 0 6px 20px rgba(7, 115, 156, 0.4);
+            transform: translateY(-2px);
+        }
+
+        &:disabled {
+            background: #e2e8f0;
+            color: #94a3b8;
+            box-shadow: none;
+            transform: none;
+            cursor: not-allowed;
+        }
+    }
+}
+
+// Animation Keyframes
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="expert_review_report"
+              pageWidth="595"
+              pageHeight="842"
+              orientation="Portrait"
+              whenNoDataType="AllSectionsNoDetail"
+              columnWidth="535"
+              leftMargin="30"
+              rightMargin="30"
+              topMargin="20"
+              bottomMargin="20"
+              uuid="a1b2c3d4-e5f6-7890-abcd-123456789abc"
+              isSummaryWithPageHeaderAndFooter="true">
+
+    <style name="default" isDefault="true" forecolor="#000000" fontName="DejaVu Sans" fontSize="10"/>
+
+    <parameter name="EXAM_NAME"              class="java.lang.String"/>
+    <parameter name="EXAM_DATE"              class="java.lang.String"/>
+    <parameter name="PAPER"                  class="java.lang.String"/>
+    <parameter name="SET_A_NO"               class="java.lang.Integer"/>
+    <parameter name="SET_B_NO"               class="java.lang.Integer"/>
+    <parameter name="SET_C_NO"               class="java.lang.Integer"/>
+    <parameter name="SET_D_NO"               class="java.lang.Integer"/>
+    <parameter name="PROVISIONAL_ANSWER_KEY" class="java.lang.String"/>
+    <parameter name="TOTAL_REPRESENTATIONS"  class="java.lang.Long"/>
+    <parameter name="SUPPORTING_DOCUMENTS"   class="java.lang.Long"/>
+    <parameter name="FINAL_ANSWER_KEY"       class="java.lang.String"/>
+    <parameter name="FINAL_DECISION"         class="java.lang.String"/>
+    <parameter name="NO_REPRESENTATION_CASE" class="java.lang.Boolean"/>
+
+    <field name="expertNumber"      class="java.lang.Integer"/>
+    <field name="expertName"        class="java.lang.String"/>
+    <field name="reviewText"        class="java.lang.String"/>
+    <field name="recommendedOption" class="java.lang.String"/>
+    <field name="organisation"      class="java.lang.String"/>
+    <field name="isApproverRow"     class="java.lang.Boolean"/>
+
+    <title>
+        <band height="210" splitType="Prevent">
+            <staticText>
+                <reportElement x="0" y="0" width="535" height="20" uuid="00000000-0000-0000-0000-000000000001"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="12" isBold="true"/></textElement>
+                <text><![CDATA[UNION PUBLIC SERVICE COMMISSION]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="22" width="535" height="18" uuid="00000000-0000-0000-0000-000000000002"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="11" isBold="true"/></textElement>
+                <text><![CDATA[EXAMINATION REFORMS BRANCH]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="42" width="535" height="14" uuid="00000000-0000-0000-0000-000000000003"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="9"/></textElement>
+                <text><![CDATA[*****]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="58" width="535" height="18" uuid="00000000-0000-0000-0000-000000000004"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="11" isBold="true" isUnderline="true"/></textElement>
+                <text><![CDATA[EVALUATION REPORT ON REPRESENTATION(S) RECEIVED THROUGH QPRep]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="0" y="84" width="400" height="22" uuid="00000000-0000-0000-0000-000000000005"/>
+                <box><pen lineWidth="0.75"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                <text><![CDATA[PROVISIONAL ANSWER KEY]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="400" y="84" width="135" height="22" uuid="00000000-0000-0000-0000-000000000006"/>
+                <box><pen lineWidth="0.75"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{PROVISIONAL_ANSWER_KEY} != null ? $P{PROVISIONAL_ANSWER_KEY} : "X"]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="0" y="116" width="140" height="18" uuid="00000000-0000-0000-0000-000000000007"/>
+                <textElement verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                <text><![CDATA[NAME OF THE EXAM:]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="145" y="116" width="390" height="18" uuid="00000000-0000-0000-0000-000000000008"/>
+                <textFieldExpression><![CDATA[$P{EXAM_NAME} != null ? $P{EXAM_NAME} : ".........."]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="0" y="136" width="140" height="18" uuid="00000000-0000-0000-0000-000000000009"/>
+                <textElement verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                <text><![CDATA[DATE OF EXAM:]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="145" y="136" width="390" height="18" uuid="00000000-0000-0000-0000-000000000010"/>
+                <textFieldExpression><![CDATA[$P{EXAM_DATE} != null ? $P{EXAM_DATE} : ".........."]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="0" y="156" width="140" height="18" uuid="00000000-0000-0000-0000-000000000011"/>
+                <textElement verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                <text><![CDATA[PAPER:]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="145" y="156" width="390" height="18" uuid="00000000-0000-0000-0000-000000000012"/>
+                <textFieldExpression><![CDATA[$P{PAPER} != null ? $P{PAPER} : ".........."]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="0" y="176" width="140" height="18" uuid="00000000-0000-0000-0000-000000000013"/>
+                <textElement verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                <text><![CDATA[QUESTION NO (SET):]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="145" y="176" width="390" height="18" uuid="00000000-0000-0000-0000-000000000014"/>
+                <textFieldExpression><![CDATA[($P{SET_A_NO} != null ? $P{SET_A_NO} + " (A)" : ".......... (A)") + ", " + ($P{SET_B_NO} != null ? $P{SET_B_NO} + " (B)" : ".......... (B)") + ", " + ($P{SET_C_NO} != null ? $P{SET_C_NO} + " (C)" : ".......... (C)") + ", " + ($P{SET_D_NO} != null ? $P{SET_D_NO} + " (D)" : ".......... (D)")]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <detail>
+        <band height="240" splitType="Stretch">
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="8" width="320" height="22" uuid="11111111-1111-1111-1111-111111111101"/>
+                <box><pen lineWidth="0.75"/></box>
+                <textElement verticalAlignment="Middle"><font isBold="true"/><paragraph leftIndent="6"/></textElement>
+                <textFieldExpression><![CDATA[$F{isApproverRow} ? "Approver Review:" : "Subject Expert " + $F{expertNumber} + ":"]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="320" y="8" width="215" height="22"/>
+                <box><pen lineWidth="0.75"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[
+                        $F{isApproverRow} ?
+                        "Answer Key as per Approver" :
+                        "Answer Key as per Subject Expert"
+                    ]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="320" y="30" width="215" height="50" uuid="11111111-1111-1111-1111-111111111103"/>
+                <box><pen lineWidth="0.75"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="11" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$F{recommendedOption} != null ? $F{recommendedOption} : ".........."]]></textFieldExpression>
+            </textField>
+
+            <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+                <reportElement x="0" y="30" width="320" height="50" uuid="11111111-1111-1111-1111-111111111104"/>
+                <textElement verticalAlignment="Top">
+                    <font size="10"/>
+                    <paragraph leftIndent="5" rightIndent="5" spacingBefore="4"/>
+                </textElement>
+                <textFieldExpression><![CDATA[
+                        $F{isApproverRow} ?
+                            "I have carefully gone through all the experts reviews and their recommendations and my observation with regard to the above question is as follows:" :
+                            (Boolean.TRUE.equals($P{NO_REPRESENTATION_CASE}) ?
+                                "No representation has been received against this question/provisional answer key. Accordingly, the comments may be treated as NIL." :
+                                "I have carefully gone through the "
+                                + ($P{TOTAL_REPRESENTATIONS} != null ? $P{TOTAL_REPRESENTATIONS} : "0")
+                                + " representation(s) and "
+                                + ($P{SUPPORTING_DOCUMENTS} != null ? $P{SUPPORTING_DOCUMENTS} : "0")
+                                + " supporting document(s) of the Candidate(s) and my observation with regard to the above question is as follows:"
+                        )
+                        ]]></textFieldExpression>
+            </textField>
+
+            <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+                <reportElement x="0" y="85" width="535" height="60" positionType="Float" uuid="11111111-1111-1111-1111-111111111105"/>
+                <textElement verticalAlignment="Top"><font size="10"/><paragraph leftIndent="5" rightIndent="5" spacingBefore="4"/></textElement>
+                <textFieldExpression><![CDATA[$F{reviewText} != null ? $F{reviewText} : ".........."]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="280" y="158" width="255" height="1" positionType="Float" uuid="11111111-1111-1111-1111-111111111106"/>
+                <box><bottomPen lineWidth="0.5"/></box>
+                <text><![CDATA[]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="280" y="162" width="255" height="16" positionType="Float" uuid="11111111-1111-1111-1111-111111111107"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                <text><![CDATA[Signature]]></text>
+            </staticText>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="280" y="180" width="105" height="16" positionType="Float" uuid="11111111-1111-1111-1111-111111111108"/>
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$F{isApproverRow} ? "Name of Approver:" : "Name of Expert:"]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="385" y="180" width="150" height="16" positionType="Float" uuid="11111111-1111-1111-1111-111111111109"/>
+                <textElement verticalAlignment="Middle"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$F{expertName} != null ? $F{expertName} : ".........."]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="280" y="198" width="105" height="16" positionType="Float" uuid="11111111-1111-1111-1111-111111111110"/>
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                <text><![CDATA[Organisation/Dept:]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="385" y="198" width="150" height="16" positionType="Float" uuid="11111111-1111-1111-1111-111111111111"/>
+                <textElement verticalAlignment="Middle"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$F{organisation} != null ? $F{organisation} : ".........."]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="280" y="216" width="105" height="16" positionType="Float" uuid="11111111-1111-1111-1111-111111111112"/>
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                <text><![CDATA[Date:]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="385" y="216" width="150" height="16" positionType="Float" uuid="11111111-1111-1111-1111-111111111113"/>
+                <textElement verticalAlignment="Middle"><font size="9"/></textElement>
+                <text><![CDATA[..........]]></text>
+            </staticText>
+        </band>
+    </detail>
+
+
+    <pageFooter>
+        <band height="30" splitType="Stretch">
+            <textField>
+                <reportElement x="435" y="10" width="60" height="20" uuid="f2e1b1a1-c2d2-4e3e-bf6e-890123456789"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER} + " /"]]></textFieldExpression>
+            </textField>
+            <textField evaluationTime="Report">
+                <reportElement x="495" y="10" width="40" height="20" uuid="e3f2c2b2-d3e3-5f4f-cf7f-90123456789a"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+    <summary>
+        <band height="100" splitType="Prevent">
+            <staticText>
+                <reportElement x="0" y="5" width="535" height="15" uuid="22222222-2222-2222-2222-222222222201"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="9"/></textElement>
+                <text><![CDATA[*******]]></text>
+            </staticText>
+            <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+                <reportElement x="0" y="22" width="535" height="30" uuid="22222222-2222-2222-2222-222222222202"/>
+                <textElement verticalAlignment="Middle"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$P{FINAL_DECISION} != null ? $P{FINAL_DECISION} : ".........."]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="100" y="54" width="235" height="22" uuid="22222222-2222-2222-2222-222222222203"/>
+                <box><pen lineWidth="0.75"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                <text><![CDATA[FINAL ANSWER KEY]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="335" y="54" width="100" height="22" uuid="22222222-2222-2222-2222-222222222204"/>
+                <box><pen lineWidth="0.75"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{FINAL_ANSWER_KEY} != null ? $P{FINAL_ANSWER_KEY} : ".........."]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="0" y="82" width="535" height="15" uuid="22222222-2222-2222-2222-222222222205"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="9"/></textElement>
+                <text><![CDATA[*******]]></text>
+            </staticText>
+        </band>
+    </summary>
+</jasperReport>

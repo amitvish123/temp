@@ -1,0 +1,14 @@
+@use './variables' as *;
+
+/* -----------------------------------------------------------------
+   Stays at the bottom of the content flow
+----------------------------------------------------------------- */
+.layout-footer {
+    flex-shrink: 0;       /* Never shrink */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border-top: 1px solid var(--surface-border);
+    background: #F9FAFB;
+}
